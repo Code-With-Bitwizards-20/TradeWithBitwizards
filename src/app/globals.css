@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #030712;
+  --bg-secondary: #070d1b;
+  --bg-elevated: #0c1427;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(229, 185, 92, 0.38);
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-gold: #d4a13e;
+  --accent-gold-bright: #f7d788;
+  --accent-emerald: #10b981;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-navy-950: #030712;
+  --color-navy-900: #070d1b;
+  --color-navy-800: #0c1427;
+  --color-gold-500: #d4a13e;
+  --color-gold-300: #f7d788;
+  --color-emerald-500: #10b981;
+  --color-slate-100: #f8fafc;
+  --color-slate-400: #94a3b8;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Subtle obsidian grid texture */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(248, 250, 252, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 250, 252, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Luxury obsidian + champagne gold + emerald ambient glow */
+.bg-hero-glow {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -5%, rgba(212, 161, 62, 0.14), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 85% 20%, rgba(16, 185, 129, 0.09), transparent 65%);
+}
+
+/* Metallic gold button sheen */
+.btn-gold-metallic {
+  background: linear-gradient(135deg, #f7d788 0%, #d4a13e 55%, #b8862d 100%);
+  color: #030712;
+  box-shadow: 0 8px 30px -6px rgba(212, 161, 62, 0.4);
+}
+
+.btn-gold-metallic:hover {
+  filter: brightness(1.06);
+}
+
+/* Premium glass card surface */
+.card-obsidian {
+  background: linear-gradient(180deg, rgba(12, 20, 39, 0.85) 0%, rgba(7, 13, 27, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Accessible focus ring */
+*:focus-visible {
+  outline: 2px solid var(--accent-gold-bright);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
