@@ -1,29 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #030712;
-  --bg-secondary: #070d1b;
-  --bg-elevated: #0c1427;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-gold: rgba(229, 185, 92, 0.38);
-  --text-primary: #f8fafc;
-  --text-muted: #94a3b8;
-  --accent-gold: #d4a13e;
-  --accent-gold-bright: #f7d788;
-  --accent-emerald: #10b981;
+  --bg-primary: #060a12;
+  --bg-secondary: #0a1421;
+  --bg-elevated: #101c2b;
+  --border-subtle: rgba(221, 231, 241, 0.1);
+  --border-gold: rgba(216, 175, 100, 0.38);
+  --text-primary: #dde7f1;
+  --text-muted: #a5b2c0;
+  --accent-gold: #d8af64;
+  --accent-gold-bright: #f0d18a;
+  --accent-emerald: #12bd89;
+
+  /* Liquid Glass Tokens */
+  --glass-premium-bg: linear-gradient(
+    145deg,
+    rgba(16, 28, 43, 0.72) 0%,
+    rgba(10, 20, 33, 0.58) 55%,
+    rgba(6, 10, 18, 0.78) 100%
+  );
+  --glass-standard-bg: linear-gradient(
+    160deg,
+    rgba(16, 28, 43, 0.62) 0%,
+    rgba(10, 20, 33, 0.76) 100%
+  );
+  --glass-light-bg: rgba(10, 20, 33, 0.55);
+  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  --glass-shadow-deep: 0 24px 60px -16px rgba(0, 0, 0, 0.65);
+  --glass-shadow-soft: 0 14px 36px -12px rgba(0, 0, 0, 0.5);
 }
 
 @theme inline {
   --color-background: var(--bg-primary);
   --color-foreground: var(--text-primary);
-  --color-navy-950: #030712;
-  --color-navy-900: #070d1b;
-  --color-navy-800: #0c1427;
-  --color-gold-500: #d4a13e;
-  --color-gold-300: #f7d788;
-  --color-emerald-500: #10b981;
-  --color-slate-100: #f8fafc;
-  --color-slate-400: #94a3b8;
+  --color-navy-950: #060a12;
+  --color-navy-900: #0a1421;
+  --color-navy-800: #101c2b;
+  --color-gold-500: #d8af64;
+  --color-gold-300: #f0d18a;
+  --color-emerald-500: #12bd89;
+  --color-slate-100: #dde7f1;
+  --color-slate-400: #a5b2c0;
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
@@ -41,37 +58,85 @@ body {
   overflow-x: hidden;
 }
 
-/* Subtle obsidian grid texture */
+/* Subtle architectural grid texture */
 .bg-editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(248, 250, 252, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(248, 250, 252, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(221, 231, 241, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(221, 231, 241, 0.035) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
-/* Luxury obsidian + champagne gold + emerald ambient glow */
+/* Controlled radial gold + emerald atmosphere behind glass layers */
 .bg-hero-glow {
   background:
-    radial-gradient(ellipse 70% 50% at 50% -5%, rgba(212, 161, 62, 0.14), transparent 70%),
-    radial-gradient(ellipse 45% 40% at 85% 20%, rgba(16, 185, 129, 0.09), transparent 65%);
+    radial-gradient(ellipse 68% 48% at 50% -6%, rgba(216, 175, 100, 0.16), transparent 72%),
+    radial-gradient(ellipse 46% 38% at 86% 18%, rgba(18, 189, 137, 0.11), transparent 65%);
 }
 
-/* Metallic gold button sheen */
+/* Tier 1: Premium Liquid Glass (Navbar, Hero Panels) */
+.glass-premium {
+  background: var(--glass-premium-bg);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(221, 231, 241, 0.14);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-deep);
+}
+
+/* Tier 2: Standard Floating Glass (Cards, Panels, Tables) */
+.glass-standard,
+.card-obsidian {
+  background: var(--glass-standard-bg);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(221, 231, 241, 0.1);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-soft);
+}
+
+/* Tier 3: Light Glass (Inputs, Selects, Search, Nested Controls) */
+.glass-light {
+  background: var(--glass-light-bg);
+  backdrop-filter: blur(10px) saturate(135%);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+  border: 1px solid rgba(221, 231, 241, 0.12);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-premium {
+    background: #0a1421;
+  }
+  .glass-standard,
+  .card-obsidian {
+    background: #0d1726;
+  }
+  .glass-light {
+    background: #101c2b;
+  }
+}
+
+@media (max-width: 767px) {
+  .glass-premium {
+    backdrop-filter: blur(14px) saturate(145%);
+    -webkit-backdrop-filter: blur(14px) saturate(145%);
+  }
+  .glass-standard,
+  .card-obsidian {
+    backdrop-filter: blur(10px) saturate(135%);
+    -webkit-backdrop-filter: blur(10px) saturate(135%);
+  }
+}
+
+/* Metallic gold primary CTA */
 .btn-gold-metallic {
-  background: linear-gradient(135deg, #f7d788 0%, #d4a13e 55%, #b8862d 100%);
-  color: #030712;
-  box-shadow: 0 8px 30px -6px rgba(212, 161, 62, 0.4);
+  background: linear-gradient(135deg, #f0d18a 0%, #d8af64 55%, #b5893a 100%);
+  color: #060a12;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    0 10px 30px -6px rgba(216, 175, 100, 0.42);
 }
 
 .btn-gold-metallic:hover {
   filter: brightness(1.06);
-}
-
-/* Premium glass card surface */
-.card-obsidian {
-  background: linear-gradient(180deg, rgba(12, 20, 39, 0.85) 0%, rgba(7, 13, 27, 0.92) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 
 /* Accessible focus ring */

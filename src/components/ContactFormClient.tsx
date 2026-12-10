@@ -1,73 +1,111 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { CheckCircle2, Loader2, Mail, MessageCircle, Send } from "lucide-react";
+import { useRef, useState, type FormEvent } from "react";
+import emailjs from "@emailjs/browser";
+import { motion } from "motion/react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Loader2,
+  Mail,
+  MessageCircle,
+  Send,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export function ContactFormClient() {
+  const formRef = useRef<HTMLFormElement>(null);
+
   const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID?.trim() || "";
   const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID?.trim() || "";
   const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY?.trim() || "";
-  const isConfigured = Boolean(serviceId && templateId && publicKey);
+  const isConfigured = Boolean(
+    serviceId &&
+      templateId &&
+      publicKey &&
+      !publicKey.includes("YOUR_NEW_PUBLIC_KEY")
+  );
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState("Premium Signals / VIP");
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [honeypot, setHoneypot] = useState("");
+  const [submittedAt, setSubmittedAt] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle"
+  );
   const [errorMsg, setErrorMsg] = useState("");
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setStatus("error");
-      setErrorMsg("Please fill in your name, email address, and message.");
+    if (status === "sending") return;
+
+    // Honeypot bot check
+    if (honeypot.trim().length > 0) {
+      setStatus("sent");
       return;
     }
 
-    if (!isConfigured) {
-      // Open pre-filled mailto as an honest fallback when EmailJS keys are not yet set
-      const subject = encodeURIComponent(`[TWB] ${topic} — ${name.trim()}`);
-      const body = encodeURIComponent(
-        `Name: ${name.trim()}\nEmail: ${email.trim()}\nTopic: ${topic}\n\n${message.trim()}`
-      );
-      window.location.href = `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`;
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (trimmedName.length < 2) {
+      setStatus("error");
+      setErrorMsg("Please enter your name (at least 2 characters).");
       return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setStatus("error");
+      setErrorMsg("Please enter a valid email address.");
+      return;
+    }
+    if (trimmedMessage.length < 10) {
+      setStatus("error");
+      setErrorMsg("Please enter a message of at least 10 characters.");
+      return;
+    }
+    if (trimmedMessage.length > 2000) {
+      setStatus("error");
+      setErrorMsg("Message is too long (maximum 2,000 characters).");
+      return;
+    }
+
+    if (!isConfigured || !formRef.current) {
+      setStatus("error");
+      setErrorMsg(
+        `EmailJS Public Key is not configured yet. Please reach us directly at ${siteConfig.contact.email} or on WhatsApp.`
+      );
+      return;
+    }
+
+    const nowFormatted = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+    setSubmittedAt(nowFormatted);
+    // Ensure hidden input reflects the timestamp synchronously before sendForm reads FormData
+    const submittedInput = formRef.current.elements.namedItem(
+      "submitted_at"
+    ) as HTMLInputElement | null;
+    if (submittedInput) {
+      submittedInput.value = nowFormatted;
     }
 
     setStatus("sending");
     setErrorMsg("");
 
     try {
-      const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          service_id: serviceId,
-          template_id: templateId,
-          user_id: publicKey,
-          template_params: {
-            from_name: name.trim(),
-            from_email: email.trim(),
-            topic,
-            message: message.trim(),
-            to_email: siteConfig.contact.email,
-          },
-        }),
+      await emailjs.sendForm(serviceId, templateId, formRef.current, {
+        publicKey,
       });
-
-      if (!res.ok) {
-        throw new Error("Failed to send message via EmailJS.");
-      }
-
       setStatus("sent");
       setName("");
       setEmail("");
       setMessage("");
+      formRef.current.reset();
     } catch {
       setStatus("error");
       setErrorMsg(
-        "Unable to send right now. Please contact us directly on WhatsApp or email."
+        `Unable to deliver via the web form right now. Please email ${siteConfig.contact.email} directly or message us on WhatsApp.`
       );
     }
   };
@@ -75,7 +113,7 @@ export function ContactFormClient() {
   return (
     <section
       aria-labelledby="contact-form-heading"
-      className="card-obsidian rounded-3xl p-6 sm:p-8"
+      className="glass-premium rounded-3xl p-6 sm:p-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
         <div>
@@ -89,141 +127,197 @@ export function ContactFormClient() {
             Send Us a Message
           </h2>
         </div>
-        <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-slate-300">
-          {isConfigured ? "EmailJS Active" : "Direct Mail / EmailJS Ready"}
+        <span
+          className={`glass-light rounded-full border px-3 py-1 text-xs font-medium ${
+            isConfigured
+              ? "border-emerald-500/40 text-emerald-500"
+              : "border-gold-500/40 text-gold-300"
+          }`}
+        >
+          {isConfigured ? "EmailJS Connected" : "Awaiting EmailJS Public Key"}
         </span>
       </div>
 
       {status === "sent" ? (
-        <div className="mt-6 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-6 text-sm text-emerald-400">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.28 }}
+          className="mt-6 rounded-2xl border border-emerald-500/40 bg-emerald-500/12 p-6 text-sm text-emerald-400"
+        >
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+            <CheckCircle2
+              className="mt-0.5 h-6 w-6 shrink-0 text-emerald-500"
+              aria-hidden="true"
+            />
             <div>
-              <p className="font-semibold text-slate-100">Message Sent</p>
+              <p className="font-display text-base font-semibold text-slate-100">
+                Inquiry Sent Successfully
+              </p>
               <p className="mt-1 text-slate-300">
-                Thank you for reaching out. We will reply to your email shortly.
+                Thank you for contacting Trade With BitWizards. We have received
+                your message and will reply to your email shortly.
               </p>
               <button
                 type="button"
                 onClick={() => setStatus("idle")}
-                className="mt-4 rounded-lg border border-white/15 px-3.5 py-1.5 text-xs font-medium text-slate-200 hover:border-gold-500/40"
+                className="glass-light mt-4 rounded-xl px-4 py-2 text-xs font-semibold text-slate-100 hover:border-gold-500/45 hover:text-gold-300"
               >
-                Send another message
+                Send Another Inquiry
               </button>
             </div>
           </div>
-        </div>
+        </motion.div>
       ) : (
-        <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
+        <form
+          ref={formRef}
+          onSubmit={handleSubmit}
+          className="mt-6 space-y-5"
+          noValidate
+        >
+          {/* Hidden EmailJS template fields */}
+          <input type="hidden" name="submitted_at" value={submittedAt} />
+          <input type="hidden" name="source_page" value="/contact" />
+
+          {/* Honeypot anti-spam field */}
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="company_website">Website</label>
+            <input
+              id="company_website"
+              name="company_website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+            />
+          </div>
+
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label
-                htmlFor="contact-name"
+                htmlFor="user_name"
                 className="block text-xs font-medium uppercase tracking-wider text-slate-300"
               >
                 Your Name
               </label>
               <input
-                id="contact-name"
+                id="user_name"
+                name="user_name"
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your full name"
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/12 bg-navy-950 px-3.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-gold-500/60 focus:outline-none"
+                className="glass-light mt-1.5 min-h-[44px] w-full rounded-xl px-3.5 text-sm text-slate-100 placeholder:text-slate-400 focus:border-gold-500/60 focus:outline-none"
               />
             </div>
 
             <div>
               <label
-                htmlFor="contact-email"
+                htmlFor="user_email"
                 className="block text-xs font-medium uppercase tracking-wider text-slate-300"
               >
                 Email Address
               </label>
               <input
-                id="contact-email"
+                id="user_email"
+                name="user_email"
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/12 bg-navy-950 px-3.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-gold-500/60 focus:outline-none"
+                className="glass-light mt-1.5 min-h-[44px] w-full rounded-xl px-3.5 text-sm text-slate-100 placeholder:text-slate-400 focus:border-gold-500/60 focus:outline-none"
               />
             </div>
           </div>
 
           <div>
             <label
-              htmlFor="contact-topic"
+              htmlFor="topic"
               className="block text-xs font-medium uppercase tracking-wider text-slate-300"
             >
-              Topic
+              Inquiry Topic
             </label>
             <select
-              id="contact-topic"
+              id="topic"
+              name="topic"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/12 bg-navy-950 px-3.5 text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
+              className="glass-light mt-1.5 min-h-[44px] w-full rounded-xl px-3.5 text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
             >
-              <option value="Premium Signals / VIP">Premium Signals / VIP Group</option>
-              <option value="Forex Master Course ($20)">Forex Master Course ($20 Lifetime)</option>
-              <option value="Exness / XM Partner Setup">Exness / XM Partner &amp; IB Setup</option>
-              <option value="General Question">General Educational Question</option>
+              <option value="Premium Signals / VIP">
+                Premium Signals / VIP Group
+              </option>
+              <option value="Forex Master Course ($20 Lifetime)">
+                Forex Master Course ($20 Lifetime)
+              </option>
+              <option value="Exness / XM Partner Setup">
+                Exness / XM Partner &amp; IB Setup
+              </option>
+              <option value="General Educational Question">
+                General Educational Question
+              </option>
             </select>
           </div>
 
           <div>
             <label
-              htmlFor="contact-message"
+              htmlFor="message"
               className="block text-xs font-medium uppercase tracking-wider text-slate-300"
             >
               Message
             </label>
             <textarea
-              id="contact-message"
+              id="message"
+              name="message"
               rows={4}
               required
+              maxLength={2000}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Write your question or include your Exness/XM account ID or payment inquiry..."
-              className="mt-1.5 w-full rounded-xl border border-white/12 bg-navy-950 p-3.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-gold-500/60 focus:outline-none"
+              placeholder="Write your question or inquiry (do not share broker passwords or private keys)..."
+              className="glass-light mt-1.5 w-full rounded-xl p-3.5 text-sm text-slate-100 placeholder:text-slate-400 focus:border-gold-500/60 focus:outline-none"
             />
           </div>
 
           {status === "error" && errorMsg && (
-            <p className="text-xs text-red-400" role="alert">
-              {errorMsg}
-            </p>
-          )}
-
-          {!isConfigured && (
-            <p className="text-xs text-slate-400">
-              EmailJS keys are not set in environment variables yet—submitting will
-              open your default email client addressed to{" "}
-              <span className="text-gold-300">{siteConfig.contact.email}</span>.
-            </p>
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-xl border border-red-400/35 bg-red-500/10 p-3.5 text-xs text-red-300"
+            >
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
+              <div className="space-y-1.5">
+                <p>{errorMsg}</p>
+                <p>
+                  Direct email:{" "}
+                  <a
+                    href={siteConfig.contact.emailHref}
+                    className="font-semibold text-gold-300 underline underline-offset-4"
+                  >
+                    {siteConfig.contact.email}
+                  </a>
+                </p>
+              </div>
+            </div>
           )}
 
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="submit"
               disabled={status === "sending"}
-              className="btn-gold-metallic inline-flex min-h-[46px] items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold transition-all disabled:opacity-60"
+              className="btn-gold-metallic inline-flex min-h-[46px] items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold transition-all active:scale-[0.99] disabled:opacity-60"
             >
               {status === "sending" ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  Sending...
+                  Sending Inquiry...
                 </>
               ) : (
                 <>
-                  {isConfigured ? (
-                    <Send className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                  )}
-                  {isConfigured ? "Send Message" : "Open Email Draft"}
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                  Send Message
                 </>
               )}
             </button>
@@ -235,7 +329,15 @@ export function ContactFormClient() {
               className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-5 py-2.5 text-sm font-semibold text-emerald-500 hover:bg-emerald-500/25"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Instant WhatsApp Reply
+              WhatsApp Support
+            </a>
+
+            <a
+              href={siteConfig.contact.emailHref}
+              className="glass-light inline-flex min-h-[46px] items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium text-slate-300 hover:border-gold-500/45 hover:text-gold-300"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              Direct Email
             </a>
           </div>
         </form>

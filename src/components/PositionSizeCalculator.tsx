@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { motion } from "motion/react";
 import { Calculator, Info } from "lucide-react";
 
 export function PositionSizeCalculator() {
@@ -55,11 +56,11 @@ export function PositionSizeCalculator() {
   return (
     <section
       aria-labelledby="calculator-heading"
-      className="rounded-2xl border border-white/12 bg-navy-900/90 p-6 sm:p-8"
+      className="glass-premium rounded-3xl p-6 sm:p-8"
     >
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-500/10 px-3 py-1 text-xs font-medium text-gold-300">
+          <div className="glass-light inline-flex items-center gap-2 rounded-full border-gold-500/35 px-3 py-1 text-xs font-medium text-gold-300">
             <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
             Educational Position-Size Calculator
           </div>
@@ -93,7 +94,7 @@ export function PositionSizeCalculator() {
               step="any"
               value={balanceInput}
               onChange={(e) => setBalanceInput(e.target.value)}
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/12 bg-navy-950 px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
+              className="glass-light mt-1.5 min-h-[44px] w-full rounded-xl px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
             />
           </div>
 
@@ -112,7 +113,7 @@ export function PositionSizeCalculator() {
               step="0.1"
               value={riskPctInput}
               onChange={(e) => setRiskPctInput(e.target.value)}
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/12 bg-navy-950 px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
+              className="glass-light mt-1.5 min-h-[44px] w-full rounded-xl px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
             />
           </div>
 
@@ -130,7 +131,7 @@ export function PositionSizeCalculator() {
               step="any"
               value={stopPipsInput}
               onChange={(e) => setStopPipsInput(e.target.value)}
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/12 bg-navy-950 px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
+              className="glass-light mt-1.5 min-h-[44px] w-full rounded-xl px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
             />
           </div>
 
@@ -148,7 +149,7 @@ export function PositionSizeCalculator() {
               step="any"
               value={pipValuePerLotInput}
               onChange={(e) => setPipValuePerLotInput(e.target.value)}
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/12 bg-navy-950 px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
+              className="glass-light mt-1.5 min-h-[44px] w-full rounded-xl px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
             />
             <p className="mt-1 text-[11px] text-slate-400">
               Typically $10/pip for USD-quoted FX pairs (e.g. EUR/USD).
@@ -157,21 +158,27 @@ export function PositionSizeCalculator() {
         </div>
 
         {/* Outputs */}
-        <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-navy-950 p-5">
+        <div className="glass-standard flex flex-col justify-between rounded-2xl p-5">
           {result.error ? (
             <p className="text-sm text-red-400" role="alert">
               {result.error}
             </p>
           ) : (
-            <div className="space-y-4">
+            <motion.div
+              key={`${result.riskAmount}-${result.standardLots}`}
+              initial={{ opacity: 0.7, y: 2 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18 }}
+              className="space-y-4"
+            >
               <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-xl border border-white/10 bg-navy-900 p-4">
+                <div className="glass-light rounded-xl p-4">
                   <p className="text-xs text-slate-400">Capital at Risk</p>
                   <p className="mt-1 font-mono text-2xl font-semibold text-gold-300">
                     ${result.riskAmount!.toFixed(2)}
                   </p>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-navy-900 p-4">
+                <div className="glass-light rounded-xl p-4">
                   <p className="text-xs text-slate-400">Standard Lots (1.00)</p>
                   <p className="mt-1 font-mono text-2xl font-semibold text-emerald-500">
                     {result.standardLots!.toFixed(3)}
@@ -180,13 +187,13 @@ export function PositionSizeCalculator() {
               </div>
 
               <div className="grid grid-cols-2 gap-4 text-xs">
-                <div className="rounded-lg border border-white/10 bg-navy-900/60 px-3.5 py-2.5">
+                <div className="glass-light rounded-lg px-3.5 py-2.5">
                   <span className="text-slate-400">Mini Lots (0.10): </span>
                   <span className="font-mono font-medium text-slate-100">
                     {result.miniLots!.toFixed(2)}
                   </span>
                 </div>
-                <div className="rounded-lg border border-white/10 bg-navy-900/60 px-3.5 py-2.5">
+                <div className="glass-light rounded-lg px-3.5 py-2.5">
                   <span className="text-slate-400">Micro Lots (0.01): </span>
                   <span className="font-mono font-medium text-slate-100">
                     {result.microLots!.toFixed(1)}
@@ -195,12 +202,12 @@ export function PositionSizeCalculator() {
               </div>
 
               {result.highRiskWarning && (
-                <p className="rounded-lg border border-gold-500/35 bg-gold-500/10 px-3.5 py-2 text-xs text-gold-300">
+                <p className="rounded-lg border border-gold-500/35 bg-gold-500/12 px-3.5 py-2 text-xs text-gold-300">
                   Note: Risking more than 2% on a single trade significantly increases
                   drawdown risk during normal losing streaks.
                 </p>
               )}
-            </div>
+            </motion.div>
           )}
 
           <div className="mt-4 flex items-start gap-2 border-t border-white/10 pt-3 text-xs text-slate-400">

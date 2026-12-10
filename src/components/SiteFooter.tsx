@@ -8,7 +8,7 @@ export function SiteFooter() {
   const currentYear = 2026;
 
   return (
-    <footer className="border-t border-white/[0.08] bg-navy-950 pt-12 pb-10">
+    <footer className="border-t border-white/[0.08] bg-navy-950/95 pt-12 pb-10">
       <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
         <RiskBanner />
 
@@ -35,10 +35,11 @@ export function SiteFooter() {
                 { label: "Signals & VIP Group", href: "/signals" },
                 { label: "Broker Partners (Exness & XM)", href: "/partners" },
                 { label: "Market Analysis", href: "/analysis" },
-                { label: "Forex Master Course ($20)", href: "/education#course" },
+                { label: "Education & Course ($20)", href: "/education" },
                 { label: "Risk Management", href: "/risk-management" },
-                { label: "Trading Journey & Journal", href: "/journal" },
+                { label: "Trading Journal", href: "/journal" },
                 { label: "About", href: "/about" },
+                { label: "Contact", href: "/contact" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
@@ -121,18 +122,18 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Sister Brand / Tech Showcase Link */}
-        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-navy-900/70 p-4 sm:flex-row sm:items-center sm:px-6">
+        {/* Secondary Developer Credit */}
+        <div className="glass-standard flex flex-col justify-between gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold-500/30 bg-gold-500/10 text-gold-300">
-              <Code2 className="h-5 w-5" aria-hidden="true" />
+            <div className="glass-light flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-gold-300">
+              <Code2 className="h-4 w-4" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gold-300">
-                BitWizards Tech Studio
+              <p className="text-xs font-semibold text-slate-200">
+                Web Engineering by Code With BitWizards
               </p>
-              <p className="text-xs text-slate-400">
-                Explore software, web engineering &amp; digital solutions by Code With BitWizards.
+              <p className="text-[11px] text-slate-400">
+                Separate software &amp; web studio identity.
               </p>
             </div>
           </div>
@@ -140,9 +141,9 @@ export function SiteFooter() {
             href={siteConfig.ecosystem.codeWithBitwizardsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 rounded-xl border border-gold-500/35 bg-gold-500/10 px-4 py-2 text-xs font-semibold text-gold-300 transition-colors hover:bg-gold-500/20"
+            className="glass-light inline-flex min-h-[38px] shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-1.5 text-xs font-medium text-gold-300 transition-colors hover:border-gold-500/45"
           >
-            Visit Code With BitWizards
+            code-with-bitwizards.vercel.app
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>

@@ -36,7 +36,7 @@ export function AnalysisFilterClient({ notes }: AnalysisFilterClientProps) {
   return (
     <div className="space-y-8">
       {/* Search and Instrument Filter Bar */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-navy-900/80 p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="glass-standard flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1">
           <label htmlFor="analysis-search" className="sr-only">
             Search market analysis notes
@@ -51,7 +51,7 @@ export function AnalysisFilterClient({ notes }: AnalysisFilterClientProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by pair, topic, or tag (e.g. XAU/USD, macro)..."
-            className="min-h-[44px] w-full rounded-xl border border-white/10 bg-navy-950 pl-10 pr-4 text-sm text-slate-100 placeholder:text-slate-400 focus:border-gold-500/60 focus:outline-none"
+            className="glass-light min-h-[44px] w-full rounded-xl pl-10 pr-4 text-sm text-slate-100 placeholder:text-slate-400 focus:border-gold-500/60 focus:outline-none"
           />
         </div>
 
