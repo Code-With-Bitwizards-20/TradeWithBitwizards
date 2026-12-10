@@ -3,6 +3,7 @@ import { Mail, MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo";
 import { ContactFormClient } from "@/components/ContactFormClient";
+import { SocialLinks } from "@/components/SocialLinks";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
@@ -70,6 +71,24 @@ export default function ContactPage() {
           </p>
         </a>
       </div>
+
+      <section
+        aria-labelledby="social-profiles-heading"
+        className="glass-premium rounded-3xl p-6 sm:p-8"
+      >
+        <h2
+          id="social-profiles-heading"
+          className="font-display text-xl font-semibold text-slate-100"
+        >
+          Follow Trade With BitWizards
+        </h2>
+        <p className="mt-2 text-sm text-slate-300">
+          Find our trading education, market updates, and community on social media.
+        </p>
+        <div className="mt-5">
+          <SocialLinks />
+        </div>
+      </section>
 
       <ContactFormClient />
     </div>

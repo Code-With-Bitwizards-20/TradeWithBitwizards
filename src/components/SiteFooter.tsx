@@ -3,6 +3,7 @@ import { Code2, ExternalLink, Mail, MessageCircle, Phone, Radio } from "lucide-r
 import { siteConfig } from "@/config/site";
 import { BrandMark } from "@/components/BrandMark";
 import { RiskBanner } from "@/components/RiskBanner";
+import { SocialLinks } from "@/components/SocialLinks";
 
 export function SiteFooter() {
   const currentYear = 2026;
@@ -119,6 +120,12 @@ export function SiteFooter() {
                 </a>
               </li>
             </ul>
+            <h3 className="mt-6 font-display text-[11px] font-semibold uppercase tracking-widest text-gold-300">
+              Follow Us
+            </h3>
+            <div className="mt-3">
+              <SocialLinks />
+            </div>
           </div>
         </div>
 

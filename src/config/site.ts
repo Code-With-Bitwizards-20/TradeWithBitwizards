@@ -104,9 +104,39 @@ export const siteConfig = {
   },
   socialLinks: [
     {
-      platform: "whatsapp-channel",
-      label: "Free Signals Channel",
-      href: "https://whatsapp.com/channel/0029VbEMl0k6RGJ9qPo8qx0S",
+      platform: "youtube",
+      label: "YouTube",
+      href: "https://www.youtube.com/@TradeWithBitwizards",
+    },
+    {
+      platform: "facebook",
+      label: "Facebook",
+      href: "https://www.facebook.com/profile.php?id=61597552133456",
+    },
+    {
+      platform: "instagram",
+      label: "Instagram",
+      href: "https://www.instagram.com/tradewithbitwizards/",
+    },
+    {
+      platform: "threads",
+      label: "Threads",
+      href: "https://www.threads.com/@tradewithbitwizards",
+    },
+    {
+      platform: "x",
+      label: "X",
+      href: "https://x.com/BitwizardsFX",
+    },
+    {
+      platform: "linkedin",
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/trade-with-bitwizards-7b1164455/",
+    },
+    {
+      platform: "tiktok",
+      label: "TikTok",
+      href: "https://www.tiktok.com/@bitwizardsclips",
     },
   ] as SocialLink[],
   navigation: [
