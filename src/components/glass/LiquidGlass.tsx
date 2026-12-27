@@ -3,6 +3,7 @@ import type {
   InputHTMLAttributes,
   ReactNode,
   SelectHTMLAttributes,
+  TableHTMLAttributes,
 } from "react";
 
 interface GlassProps {
@@ -12,7 +13,7 @@ interface GlassProps {
 
 export function PremiumGlass({ children, className = "" }: GlassProps) {
   return (
-    <div className={`glass-premium rounded-3xl ${className}`}>
+    <div className={`glass-premium glass-specular rounded-3xl ${className}`}>
       {children}
     </div>
   );
@@ -105,9 +106,9 @@ export function GlassPricingCard({
 }) {
   return (
     <div
-      className={`flex flex-col justify-between rounded-3xl p-6 sm:p-8 transition-all duration-200 hover:-translate-y-0.5 ${
+      className={`flex flex-col justify-between rounded-3xl p-6 transition-all duration-200 hover:-translate-y-0.5 sm:p-8 ${
         featured
-          ? "glass-premium border-gold-500/40"
+          ? "glass-premium glass-specular border-gold-500/40"
           : "glass-standard hover:border-gold-500/35"
       } ${className}`}
     >
@@ -194,5 +195,19 @@ export function GlassSelect({
     >
       {children}
     </select>
+  );
+}
+
+export function GlassTable({
+  children,
+  className = "",
+  ...props
+}: TableHTMLAttributes<HTMLTableElement> & { children: ReactNode }) {
+  return (
+    <div className="glass-standard overflow-x-auto rounded-2xl">
+      <table {...props} className={`w-full text-left text-sm ${className}`}>
+        {children}
+      </table>
+    </div>
   );
 }

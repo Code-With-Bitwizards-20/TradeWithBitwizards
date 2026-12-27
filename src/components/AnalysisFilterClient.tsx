@@ -91,15 +91,15 @@ export function AnalysisFilterClient({ notes }: AnalysisFilterClientProps) {
           {filtered.map((note) => (
             <article
               key={note.slug}
-              className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-navy-900/75 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-500/35"
+              className="glass-standard group flex flex-col justify-between rounded-2xl p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-500/40"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-lg border border-gold-500/30 bg-gold-500/10 px-2.5 py-1 font-mono text-xs font-medium text-gold-300">
+                  <span className="glass-light rounded-lg border-gold-500/30 px-2.5 py-1 font-mono text-xs font-medium text-gold-300">
                     {note.instrument}
                   </span>
                   {note.isIllustrativeExample && (
-                    <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
+                    <span className="glass-light rounded-full px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
                       Illustrative Example
                     </span>
                   )}
@@ -112,17 +112,28 @@ export function AnalysisFilterClient({ notes }: AnalysisFilterClientProps) {
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
                   {note.summary}
                 </p>
+
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {note.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[11px] text-slate-400"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               <div className="mt-6 border-t border-white/10 pt-4">
-                <div className="flex items-center justify-between text-xs text-slate-400">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
                   <span className="inline-flex items-center gap-1.5">
                     <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                     {note.timeframe}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                    Updated {note.updatedAt}
+                    Published {note.publishedAt}
                   </span>
                 </div>
 

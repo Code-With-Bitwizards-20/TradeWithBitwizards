@@ -1,39 +1,44 @@
 # EmailJS contact form setup
 
-The contact page sends messages with EmailJS from the browser. The form implementation is in `src/components/ContactFormClient.tsx`, and the HTML notification template is in `docs/emailjs-contact-template.html`.
+The contact page sends messages with EmailJS from the browser via `emailjs.sendForm()`. The form implementation is in `src/components/ContactFormClient.tsx`, and the HTML notification template is in `docs/emailjs-contact-template.html`.
 
-## EmailJS template settings
+## EmailJS template settings (`template_pg59het`)
 
-In the EmailJS dashboard, open template `template_pg59het` and set:
+In the EmailJS dashboard, open template `template_pg59het` and configure:
 
-- **To email:** `tradewithbitwizards@gmail.com`
-- **From name:** `Trade With BitWizards Website`
-- **From email:** use the connected Gmail service's default sender
-- **Reply-to:** `{{user_email}}`
-- **Subject:** `New website inquiry: {{topic}}`
-- **Content:** paste the contents of `docs/emailjs-contact-template.html` into the template's HTML editor
+- **Service:** `service_zp95t1j` (Gmail connected as `tradewithbitwizards@gmail.com`)
+- **To Email:** `tradewithbitwizards@gmail.com`
+- **From Name:** `Trade With BitWizards Website` (or `{{user_name}}` / `{{name}}`)
+- **From Email:** Use Default Email Address (recommended so Gmail SPF/DMARC accepts delivery)
+- **Reply To:** `{{user_email}}` (or `{{email}}`)
+- **Subject:** `New Website Inquiry — {{topic}}` (also supports `Contact Us: {{title}}`)
+- **Content:** Switch to **HTML / Code View** and paste the complete contents of `docs/emailjs-contact-template.html`
 
-The template expects these variables, which the contact form submits by name:
+The form sends both primary and compatibility field names so your existing dashboard bindings work seamlessly:
 
-| Variable | Form value |
-| --- | --- |
-| `{{user_name}}` | Sender's name |
-| `{{user_email}}` | Sender's email address |
-| `{{topic}}` | Selected inquiry topic |
-| `{{message}}` | Message body |
-| `{{submitted_at}}` | Submission time in UTC |
-| `{{source_page}}` | Contact page path |
+| Primary Variable | Compatibility Alias | Form Value |
+| --- | --- | --- |
+| `{{user_name}}` | `{{name}}` | Sender's name |
+| `{{user_email}}` | `{{email}}` | Sender's email address |
+| `{{topic}}` | `{{title}}` | Selected inquiry topic |
+| `{{message}}` | — | Message body |
+| `{{submitted_at}}` | — | Submission timestamp (UTC) |
+| `{{source_page}}` | — | `/contact` |
 
-## Website environment variables
+## Website environment variables (Local & Vercel)
 
-Set these in a root `.env.local` for local development and in the deployment platform's environment settings for production:
+Set these in `.env.local` locally and in **Vercel → Project → Settings → Environment Variables** (both **Production** and **Preview**), then **Redeploy**:
 
 ```env
+NEXT_PUBLIC_SITE_URL=https://tradewithbitwizards.vercel.app
 NEXT_PUBLIC_EMAILJS_SERVICE_ID=service_zp95t1j
 NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=template_pg59het
 NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=YOUR_EMAILJS_PUBLIC_KEY
 ```
 
-The EmailJS public key is used in browser code and is expected to be public. **Never use the EmailJS private key in a `NEXT_PUBLIC_` variable or commit it to this project.** The `.env*` files are ignored by Git. Restart the development server after changing environment variables.
+### Security checklist
 
-After saving the template and environment variables, send a test inquiry from `/contact` and confirm it arrives at `tradewithbitwizards@gmail.com` with the sender's email set as Reply-to.
+- Only use the EmailJS **Public Key** in `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`.
+- **Never** place an EmailJS **Private Key** in any `NEXT_PUBLIC_` variable, React component, or Git commit.
+- If a Private Key was ever pasted or exposed, rotate it immediately in the EmailJS Dashboard (**Account → Security**).
+- Enable **Domain Allowlist** for `https://tradewithbitwizards.vercel.app` (and your custom domain when connected) and consider **reCAPTCHA v2** in EmailJS template settings.

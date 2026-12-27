@@ -12,12 +12,35 @@ export function CopyButton({ value, label = "Copy" }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
+    let success = false;
     try {
-      await navigator.clipboard.writeText(value);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+        success = true;
+      }
+    } catch {
+      success = false;
+    }
+
+    if (!success) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = value;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        success = document.execCommand("copy");
+        document.body.removeChild(textarea);
+      } catch {
+        success = false;
+      }
+    }
+
+    if (success) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Fallback ignored if clipboard blocked
     }
   };
 
@@ -25,7 +48,7 @@ export function CopyButton({ value, label = "Copy" }: CopyButtonProps) {
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-lg border border-gold-500/35 bg-gold-500/10 px-2.5 py-1 text-xs font-medium text-gold-300 transition-colors hover:border-gold-300/60 hover:bg-gold-500/20"
+      className="glass-light inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-lg border-gold-500/35 bg-gold-500/10 px-2.5 py-1 text-xs font-medium text-gold-300 transition-colors hover:border-gold-300/60 hover:bg-gold-500/20"
       aria-label={`Copy ${value}`}
     >
       {copied ? (

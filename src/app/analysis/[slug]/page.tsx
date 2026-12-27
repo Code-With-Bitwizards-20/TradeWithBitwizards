@@ -56,6 +56,17 @@ async function AnalysisDetailContent({
       <JsonLd data={articleJsonLd} />
 
       <div>
+        <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs text-slate-400">
+          <Link href="/" className="hover:text-gold-300">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/analysis" className="hover:text-gold-300">
+            Market Analysis
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="truncate text-slate-300">{note.instrument}</span>
+        </nav>
         <Link
           href="/analysis"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-gold-300 hover:text-gold-500"

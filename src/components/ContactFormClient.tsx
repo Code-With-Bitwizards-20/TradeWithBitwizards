@@ -41,7 +41,7 @@ export function ContactFormClient() {
     e.preventDefault();
     if (status === "sending") return;
 
-    // Honeypot bot check
+    // Honeypot bot protection
     if (honeypot.trim().length > 0) {
       setStatus("sent");
       return;
@@ -75,20 +75,26 @@ export function ContactFormClient() {
     if (!isConfigured || !formRef.current) {
       setStatus("error");
       setErrorMsg(
-        `EmailJS Public Key is not configured yet. Please reach us directly at ${siteConfig.contact.email} or on WhatsApp.`
+        `EmailJS Public Key is not configured in this environment. Please email ${siteConfig.contact.email} directly or message us on WhatsApp.`
       );
       return;
     }
 
-    const nowFormatted = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+    const nowFormatted =
+      new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
     setSubmittedAt(nowFormatted);
-    // Ensure hidden input reflects the timestamp synchronously before sendForm reads FormData
-    const submittedInput = formRef.current.elements.namedItem(
-      "submitted_at"
-    ) as HTMLInputElement | null;
-    if (submittedInput) {
-      submittedInput.value = nowFormatted;
-    }
+
+    // Sync hidden template compatibility fields right before sendForm reads FormData
+    const syncField = (fieldName: string, value: string) => {
+      const el = formRef.current?.elements.namedItem(
+        fieldName
+      ) as HTMLInputElement | null;
+      if (el) el.value = value;
+    };
+    syncField("submitted_at", nowFormatted);
+    syncField("name", trimmedName);
+    syncField("email", trimmedEmail);
+    syncField("title", topic);
 
     setStatus("sending");
     setErrorMsg("");
@@ -113,7 +119,7 @@ export function ContactFormClient() {
   return (
     <section
       aria-labelledby="contact-form-heading"
-      className="glass-premium rounded-3xl p-6 sm:p-8"
+      className="glass-premium glass-specular rounded-3xl p-6 sm:p-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
         <div>
@@ -134,7 +140,7 @@ export function ContactFormClient() {
               : "border-gold-500/40 text-gold-300"
           }`}
         >
-          {isConfigured ? "EmailJS Connected" : "Awaiting EmailJS Public Key"}
+          {isConfigured ? "EmailJS Ready" : "Awaiting EmailJS Public Key"}
         </span>
       </div>
 
@@ -175,9 +181,12 @@ export function ContactFormClient() {
           className="mt-6 space-y-5"
           noValidate
         >
-          {/* Hidden EmailJS template fields */}
+          {/* Primary & compatibility template fields */}
           <input type="hidden" name="submitted_at" value={submittedAt} />
           <input type="hidden" name="source_page" value="/contact" />
+          <input type="hidden" name="name" value={name} />
+          <input type="hidden" name="email" value={email} />
+          <input type="hidden" name="title" value={topic} />
 
           {/* Honeypot anti-spam field */}
           <div className="hidden" aria-hidden="true">
@@ -250,8 +259,8 @@ export function ContactFormClient() {
               <option value="Premium Signals / VIP">
                 Premium Signals / VIP Group
               </option>
-              <option value="Forex Master Course ($20 Lifetime)">
-                Forex Master Course ($20 Lifetime)
+              <option value="Forex Education Course ($20 Lifetime)">
+                Forex Education Course ($20 Lifetime)
               </option>
               <option value="Exness / XM Partner Setup">
                 Exness / XM Partner &amp; IB Setup
@@ -277,7 +286,7 @@ export function ContactFormClient() {
               maxLength={2000}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Write your question or inquiry (do not share broker passwords or private keys)..."
+              placeholder="Write your question or inquiry (never share broker passwords or private keys)..."
               className="glass-light mt-1.5 w-full rounded-xl p-3.5 text-sm text-slate-100 placeholder:text-slate-400 focus:border-gold-500/60 focus:outline-none"
             />
           </div>
@@ -287,7 +296,10 @@ export function ContactFormClient() {
               role="alert"
               className="flex items-start gap-2.5 rounded-xl border border-red-400/35 bg-red-500/10 p-3.5 text-xs text-red-300"
             >
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
+              <AlertTriangle
+                className="mt-0.5 h-4 w-4 shrink-0 text-red-400"
+                aria-hidden="true"
+              />
               <div className="space-y-1.5">
                 <p>{errorMsg}</p>
                 <p>

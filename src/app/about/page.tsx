@@ -7,9 +7,13 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description:
-    "Learn about Trade With BitWizards, our trading journey since 2023, our preparation and journaling approach, and what we offer.",
+    "Learn about Trade With BitWizards, our trading journey since 2023, our market analysis, signal commentary, education, and risk-first discipline.",
   path: "/about",
-  keywords: ["about Trade With BitWizards", "trading journey since 2023", "forex community"],
+  keywords: [
+    "about Trade With BitWizards",
+    "trading journey since 2023",
+    "forex community",
+  ],
 });
 
 export default function AboutPage() {
@@ -27,60 +31,66 @@ export default function AboutPage() {
         </p>
       </header>
 
-      <section className="rounded-2xl border border-white/10 bg-navy-900/75 p-6 sm:p-8">
+      <section className="glass-premium glass-specular rounded-3xl p-6 sm:p-8">
         <h2 className="font-display text-xl font-semibold text-slate-100">
           Founder Background &amp; Approach
         </h2>
         <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base">
           <p>
             Active in the trading community since 2023, the founder brings
-            approximately three years of personal trading experience across forex and
-            gold markets. In keeping with our transparency standards, this is a
-            self-reported biographical background—not proof of past or future
-            profitable performance.
+            approximately three years of personal trading experience across Forex and
+            Gold (XAU/USD) markets. In keeping with our transparency standards,
+            this is a self-reported biographical background—not proof of past or
+            future profitable performance.
           </p>
           <p>
-            Our workflow centers on pre-session preparation: mapping higher-timeframe
-            market structure, checking scheduled macroeconomic releases, defining
-            invalidation before entry, calculating position size from fixed risk, and
-            recording outcomes honestly.
+            Our workflow centers on pre-session preparation: mapping
+            higher-timeframe market structure, checking scheduled macroeconomic
+            releases, defining invalidation before entry, calculating position size
+            from fixed risk, and recording outcomes honestly.
           </p>
         </div>
       </section>
 
       <section className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border border-emerald-500/25 bg-navy-900/70 p-6">
+        <div className="glass-standard rounded-2xl border-emerald-500/25 p-6">
           <h2 className="font-display text-lg font-semibold text-emerald-500">
-            What Trade With BitWizards Provides
+            What Trade With BitWizards Offers
           </h2>
           <ul className="mt-4 space-y-3 text-sm text-slate-300">
             {[
-              "Educational market structure commentary and scenario studies",
-              "Beginner-to-intermediate trading and risk-management guides",
-              "An educational position-size calculator and study glossary",
-              "Transparent documentation of trade-journaling methodology",
+              "Educational Forex & Gold (XAU/USD) market structure commentary",
+              "General market setups & signal commentary via our Free WhatsApp Channel and Premium Group",
+              "Structured recorded Forex education course ($20 lifetime) and beginner-to-intermediate guides",
+              "An educational position-size calculator, glossary, and transparent journal methodology",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" />
+                <CheckCircle2
+                  className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
+                  aria-hidden="true"
+                />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-navy-900/70 p-6">
+        <div className="glass-standard rounded-2xl p-6">
           <h2 className="font-display text-lg font-semibold text-gold-300">
-            What We Do Not Provide
+            What We Do Not Offer
           </h2>
           <ul className="mt-4 space-y-3 text-sm text-slate-300">
             {[
-              "Not a licensed broker, regulated investment adviser, or prop firm",
-              "No personalized financial advice or buy/sell trade signals",
-              "No account management, copy trading, or automated bots",
-              "No guaranteed profits, risk-free setups, or unverified win rates",
+              "Not a licensed broker, regulated investment adviser, or portfolio manager",
+              "No personalized financial advice tailored to your individual finances",
+              "No account management, copy trading, or automated trading bots",
+              "No guaranteed profits, risk-free setups, or unverified win-rate claims",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5">
-                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                <XCircle
+                  className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
+                  aria-hidden="true"
+                />
                 <span>{item}</span>
               </li>
             ))}
@@ -90,14 +100,20 @@ export default function AboutPage() {
 
       <div className="flex flex-wrap gap-4">
         <Link
+          href="/signals"
+          className="btn-gold-metallic inline-flex min-h-[44px] items-center rounded-xl px-5 py-2.5 text-sm font-semibold"
+        >
+          View Signals &amp; VIP Options
+        </Link>
+        <Link
           href="/analysis"
-          className="inline-flex min-h-[44px] items-center rounded-xl bg-gold-500 px-5 py-2.5 text-sm font-semibold text-navy-950 hover:bg-gold-300"
+          className="glass-light inline-flex min-h-[44px] items-center rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-gold-500/40"
         >
           Explore Market Analysis
         </Link>
         <Link
           href="/contact"
-          className="inline-flex min-h-[44px] items-center rounded-xl border border-white/15 px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-gold-500/40"
+          className="glass-light inline-flex min-h-[44px] items-center rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-gold-500/40"
         >
           Contact Us
         </Link>

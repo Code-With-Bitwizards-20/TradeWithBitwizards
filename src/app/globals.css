@@ -5,29 +5,37 @@
   --bg-secondary: #0a1421;
   --bg-elevated: #101c2b;
   --border-subtle: rgba(221, 231, 241, 0.1);
-  --border-gold: rgba(216, 175, 100, 0.38);
+  --border-gold: rgba(216, 175, 100, 0.42);
+  --border-emerald: rgba(18, 189, 137, 0.4);
   --text-primary: #dde7f1;
   --text-muted: #a5b2c0;
   --accent-gold: #d8af64;
   --accent-gold-bright: #f0d18a;
   --accent-emerald: #12bd89;
 
-  /* Liquid Glass Tokens */
+  /* Reusable Liquid Glass Material Tokens */
+  --glass-blur-premium: 24px;
+  --glass-sat-premium: 170%;
+  --glass-blur-standard: 16px;
+  --glass-sat-standard: 150%;
+  --glass-blur-light: 10px;
+  --glass-sat-light: 135%;
+
   --glass-premium-bg: linear-gradient(
     145deg,
-    rgba(16, 28, 43, 0.72) 0%,
-    rgba(10, 20, 33, 0.58) 55%,
-    rgba(6, 10, 18, 0.78) 100%
+    rgba(16, 28, 43, 0.74) 0%,
+    rgba(10, 20, 33, 0.6) 55%,
+    rgba(6, 10, 18, 0.82) 100%
   );
   --glass-standard-bg: linear-gradient(
     160deg,
-    rgba(16, 28, 43, 0.62) 0%,
-    rgba(10, 20, 33, 0.76) 100%
+    rgba(16, 28, 43, 0.64) 0%,
+    rgba(10, 20, 33, 0.78) 100%
   );
-  --glass-light-bg: rgba(10, 20, 33, 0.55);
-  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
-  --glass-shadow-deep: 0 24px 60px -16px rgba(0, 0, 0, 0.65);
-  --glass-shadow-soft: 0 14px 36px -12px rgba(0, 0, 0, 0.5);
+  --glass-light-bg: rgba(10, 20, 33, 0.58);
+  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+  --glass-shadow-deep: 0 24px 60px -16px rgba(0, 0, 0, 0.68);
+  --glass-shadow-soft: 0 14px 36px -12px rgba(0, 0, 0, 0.52);
 }
 
 @theme inline {
@@ -61,8 +69,8 @@ body {
 /* Subtle architectural grid texture */
 .bg-editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(221, 231, 241, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(221, 231, 241, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(221, 231, 241, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(221, 231, 241, 0.032) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
@@ -73,32 +81,55 @@ body {
     radial-gradient(ellipse 46% 38% at 86% 18%, rgba(18, 189, 137, 0.11), transparent 65%);
 }
 
-/* Tier 1: Premium Liquid Glass (Navbar, Hero Panels) */
+/* Tier 1: Premium Liquid Glass (Navigation, Hero Panels, Featured Containers) */
 .glass-premium {
+  position: relative;
   background: var(--glass-premium-bg);
-  backdrop-filter: blur(24px) saturate(170%);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur-premium)) saturate(var(--glass-sat-premium));
+  -webkit-backdrop-filter: blur(var(--glass-blur-premium)) saturate(var(--glass-sat-premium));
   border: 1px solid rgba(221, 231, 241, 0.14);
   box-shadow: var(--glass-highlight), var(--glass-shadow-deep);
 }
 
-/* Tier 2: Standard Floating Glass (Cards, Panels, Tables) */
+/* Tier 2: Floating Glass (Information, Analysis, Education, Partner, FAQ Panels) */
 .glass-standard,
 .card-obsidian {
+  position: relative;
   background: var(--glass-standard-bg);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur-standard)) saturate(var(--glass-sat-standard));
+  -webkit-backdrop-filter: blur(var(--glass-blur-standard)) saturate(var(--glass-sat-standard));
   border: 1px solid rgba(221, 231, 241, 0.1);
   box-shadow: var(--glass-highlight), var(--glass-shadow-soft);
 }
 
-/* Tier 3: Light Glass (Inputs, Selects, Search, Nested Controls) */
+/* Tier 3: Interactive Glass (Inputs, Selects, Search, Buttons, Copy Controls) */
 .glass-light {
   background: var(--glass-light-bg);
-  backdrop-filter: blur(10px) saturate(135%);
-  -webkit-backdrop-filter: blur(10px) saturate(135%);
+  backdrop-filter: blur(var(--glass-blur-light)) saturate(var(--glass-sat-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light)) saturate(var(--glass-sat-light));
   border: 1px solid rgba(221, 231, 241, 0.12);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Subtle top specular edge sheen for featured liquid-glass cards */
+.glass-specular::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(240, 209, 138, 0.32) 0%,
+    rgba(255, 255, 255, 0.06) 45%,
+    rgba(18, 189, 137, 0.24) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 @supports not (backdrop-filter: blur(1px)) {
@@ -115,14 +146,13 @@ body {
 }
 
 @media (max-width: 767px) {
-  .glass-premium {
-    backdrop-filter: blur(14px) saturate(145%);
-    -webkit-backdrop-filter: blur(14px) saturate(145%);
-  }
-  .glass-standard,
-  .card-obsidian {
-    backdrop-filter: blur(10px) saturate(135%);
-    -webkit-backdrop-filter: blur(10px) saturate(135%);
+  :root {
+    --glass-blur-premium: 14px;
+    --glass-sat-premium: 145%;
+    --glass-blur-standard: 10px;
+    --glass-sat-standard: 135%;
+    --glass-blur-light: 6px;
+    --glass-sat-light: 120%;
   }
 }
 

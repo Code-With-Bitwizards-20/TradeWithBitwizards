@@ -32,11 +32,11 @@ export const siteConfig = {
   brand: {
     name: "Trade With BitWizards",
     shortName: "TWB",
-    tagline: "Trading journey, market analysis, forex signals & practical education.",
+    tagline: "Trade Smart. Analyze Deep. Grow Consistently.",
     description:
-      "Trade With BitWizards delivers structured market analysis, educational forex & gold breakdowns, free and premium signal access, and risk-first trading discipline.",
+      "Trade With BitWizards delivers structured Forex and Gold (XAUUSD) market analysis, educational commentary, signal channels, and risk-first trading education.",
     experienceNote:
-      "Founder-provided background: approximately 3 years of trading experience (self-reported; not a guarantee or proof of performance).",
+      "Founder-provided background: active in the trading community since 2023 with approximately 3 years of personal trading experience (self-reported; not a guarantee or proof of performance).",
     independenceNotice:
       "Trade With BitWizards is an independent trading, market-analysis, and education brand, separate from Code With BitWizards.",
     primaryLogoPath: "/media/logo-emblem.webp",

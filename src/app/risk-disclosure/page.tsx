@@ -10,8 +10,16 @@ export const metadata = buildPageMetadata({
 
 export default function RiskDisclosurePage() {
   return (
-    <LegalPageLayout title="Risk Disclosure" lastUpdated="2026-12-09">
-      <section className="space-y-3">
+    <LegalPageLayout
+      title="Risk Disclosure"
+      lastUpdated="2026-12-10"
+      sections={[
+        { id: "leveraged-risk", label: "1. Leveraged Trading Risk" },
+        { id: "volatility", label: "2. Volatility & Slippage" },
+        { id: "no-guarantees", label: "3. No Guaranteed Outcomes" },
+      ]}
+    >
+      <section id="leveraged-risk" className="space-y-3">
         <h2 className="font-display text-xl font-semibold text-slate-100">
           1. High Risk of Leveraged Trading
         </h2>
@@ -24,7 +32,7 @@ export default function RiskDisclosurePage() {
         </p>
       </section>
 
-      <section className="space-y-3">
+      <section id="volatility" className="space-y-3">
         <h2 className="font-display text-xl font-semibold text-slate-100">
           2. Market Volatility, Slippage, and Stop-Loss Limitations
         </h2>
@@ -35,14 +43,14 @@ export default function RiskDisclosurePage() {
         </p>
       </section>
 
-      <section className="space-y-3">
+      <section id="no-guarantees" className="space-y-3">
         <h2 className="font-display text-xl font-semibold text-slate-100">
           3. No Guarantee of Outcomes
         </h2>
         <p>
-          Past performance, illustrative chart studies, or educational examples are
-          not indicative of future results. Never trade with money you cannot afford
-          to lose.
+          Past performance, illustrative chart studies, market commentary, signals,
+          or educational courses are not indicative of future results. Never trade
+          with money you cannot afford to lose.
         </p>
       </section>
     </LegalPageLayout>

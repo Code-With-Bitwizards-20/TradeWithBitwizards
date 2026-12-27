@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ExternalLink, PlayCircle, QrCode } from "lucide-react";
+import Link from "next/link";
+import { ExternalLink, PlayCircle, QrCode, ShieldAlert } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo";
 import { CopyButton } from "@/components/CopyButton";
@@ -25,7 +26,7 @@ export default function PartnersPage() {
     <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <header className="max-w-3xl space-y-3">
         <p className="font-mono text-xs uppercase tracking-widest text-gold-300">
-          Verified Partner Setup
+          Partner Information &amp; Setup Guides
         </p>
         <h1 className="font-display text-3xl font-bold tracking-tight text-slate-100 sm:text-5xl">
           Exness &amp; XM{" "}
@@ -34,17 +35,18 @@ export default function PartnersPage() {
           </span>
         </h1>
         <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-          Register a new account or link an existing account using our partner codes
-          below, then send your account ID on WhatsApp to join the Premium Group.
+          Where eligible in your jurisdiction, register a new account or link an
+          existing account using our partner codes below, then message your account
+          ID on WhatsApp to request Premium Group access.
         </p>
       </header>
 
       {/* Exness Section */}
-      <section className="card-obsidian rounded-3xl border border-gold-500/25 p-6 sm:p-8">
+      <section className="glass-premium glass-specular rounded-3xl border-gold-500/30 p-6 sm:p-8">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-6">
-            <div className="flex items-center justify-between">
-              <span className="rounded-full border border-gold-500/35 bg-gold-500/10 px-3 py-1 font-mono text-xs font-semibold text-gold-300">
+            <div className="flex items-center justify-between gap-2">
+              <span className="glass-light rounded-full border-gold-500/35 bg-gold-500/12 px-3 py-1 font-mono text-xs font-semibold text-gold-300">
                 Partner Broker 01
               </span>
               <span className="text-xs text-slate-400">New Account or IB Change</span>
@@ -54,7 +56,7 @@ export default function PartnersPage() {
               Exness Partner Setup
             </h2>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-navy-950/90 p-4">
+            <div className="glass-light flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
               <div>
                 <p className="text-xs uppercase tracking-wider text-slate-400">
                   Exness Partner Code
@@ -80,16 +82,35 @@ export default function PartnersPage() {
                 href={exness.mobileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-navy-950 px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-gold-500/45"
+                className="glass-light inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-gold-500/45"
               >
                 Exness Mobile App Link
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
 
+            {/* Adjacent Partner & Risk Disclosure */}
+            <div className="glass-light rounded-xl border-gold-500/25 p-3.5 text-xs leading-relaxed text-slate-400">
+              <p className="flex items-start gap-2">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
+                <span>
+                  <strong className="text-slate-200">Partner &amp; Risk Notice:</strong>{" "}
+                  Trade With BitWizards participates in Exness&apos;s introducing-broker
+                  program. Availability depends on your country and local laws.
+                  Leveraged trading carries a high risk of loss.{" "}
+                  <Link
+                    href="/affiliate-disclosure"
+                    className="text-gold-300 underline underline-offset-4"
+                  >
+                    Affiliate Disclosure
+                  </Link>
+                </span>
+              </p>
+            </div>
+
             {/* Exness QR Code */}
-            <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-navy-950/90 p-4 sm:flex-row sm:items-center">
-              <div className="shrink-0 overflow-hidden rounded-xl bg-white p-2">
+            <div className="glass-light flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center">
+              <div className="shrink-0 self-start overflow-hidden rounded-xl bg-white p-2">
                 <Image
                   src={exness.qrImage}
                   alt="Exness Partner Registration QR Code"
@@ -117,34 +138,35 @@ export default function PartnersPage() {
               <PlayCircle className="h-4 w-4 text-gold-300" aria-hidden="true" />
               {exness.tutorialTitle}
             </p>
-            <div className="overflow-hidden rounded-2xl border border-white/12 bg-black">
+            <div className="glass-standard overflow-hidden rounded-2xl bg-black p-1">
               <video
                 controls
                 preload="metadata"
                 playsInline
-                className="aspect-video w-full"
+                aria-label={exness.tutorialTitle}
+                className="aspect-video w-full rounded-xl bg-black"
               >
                 <source src={exness.tutorialVideoWebm} type="video/webm" />
                 <source src={exness.tutorialVideoMp4} type="video/mp4" />
                 Your browser does not support embedded video playback.
               </video>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs leading-relaxed text-slate-400">
               Step-by-step guide: Log in to your Exness Personal Area → open
               Exness Assistant chat → type &ldquo;change partner&rdquo; → enter
               partner code <code className="text-gold-300">{exness.partnerCode}</code>{" "}
-              and verify.
+              and complete verification.
             </p>
           </div>
         </div>
       </section>
 
       {/* XM Section */}
-      <section className="card-obsidian rounded-3xl border border-emerald-500/25 p-6 sm:p-8">
+      <section className="glass-standard rounded-3xl border-emerald-500/25 p-6 sm:p-8">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-6">
-            <div className="flex items-center justify-between">
-              <span className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-500">
+            <div className="flex items-center justify-between gap-2">
+              <span className="glass-light rounded-full border-emerald-500/35 bg-emerald-500/12 px-3 py-1 font-mono text-xs font-semibold text-emerald-500">
                 Partner Broker 02
               </span>
               <span className="text-xs text-slate-400">New Account or Additional MT4/MT5</span>
@@ -154,7 +176,7 @@ export default function PartnersPage() {
               XM Partner Setup
             </h2>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-navy-950/90 p-4">
+            <div className="glass-light flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
               <div>
                 <p className="text-xs uppercase tracking-wider text-slate-400">
                   XM Partner Code
@@ -178,7 +200,26 @@ export default function PartnersPage() {
               </a>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-navy-950/90 p-4 text-xs leading-relaxed text-slate-300">
+            {/* Adjacent Partner & Risk Disclosure */}
+            <div className="glass-light rounded-xl border-emerald-500/25 p-3.5 text-xs leading-relaxed text-slate-400">
+              <p className="flex items-start gap-2">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" />
+                <span>
+                  <strong className="text-slate-200">Partner &amp; Risk Notice:</strong>{" "}
+                  Trade With BitWizards participates in XM&apos;s partner program.
+                  Account availability depends on your country and applicable
+                  regulations. Leveraged CFDs carry high risk of loss.{" "}
+                  <Link
+                    href="/affiliate-disclosure"
+                    className="text-gold-300 underline underline-offset-4"
+                  >
+                    Affiliate Disclosure
+                  </Link>
+                </span>
+              </p>
+            </div>
+
+            <div className="glass-light rounded-2xl p-4 text-xs leading-relaxed text-slate-300">
               <p className="font-semibold text-slate-100">
                 Already have an XM profile?
               </p>
@@ -198,12 +239,13 @@ export default function PartnersPage() {
               <PlayCircle className="h-4 w-4 text-emerald-500" aria-hidden="true" />
               {xm.tutorialTitle}
             </p>
-            <div className="flex justify-center overflow-hidden rounded-2xl border border-white/12 bg-black">
+            <div className="glass-standard flex justify-center overflow-hidden rounded-2xl bg-black p-1">
               <video
                 controls
                 preload="metadata"
                 playsInline
-                className="max-h-[460px] w-auto"
+                aria-label={xm.tutorialTitle}
+                className="max-h-[460px] w-auto rounded-xl bg-black"
               >
                 <source src={xm.tutorialVideoWebm} type="video/webm" />
                 <source src={xm.tutorialVideoMp4} type="video/mp4" />

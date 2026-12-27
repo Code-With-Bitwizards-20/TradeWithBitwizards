@@ -12,32 +12,40 @@ export const metadata = buildPageMetadata({
 
 export default function DisclaimerPage() {
   return (
-    <LegalPageLayout title="General Disclaimer" lastUpdated="2026-12-09">
-      <section className="space-y-3">
+    <LegalPageLayout
+      title="General Disclaimer"
+      lastUpdated="2026-12-10"
+      sections={[
+        { id: "educational", label: "1. Educational Purpose" },
+        { id: "not-advice", label: "2. Not Regulated Advice" },
+        { id: "brand-separation", label: "3. Brand Independence" },
+      ]}
+    >
+      <section id="educational" className="space-y-3">
         <h2 className="font-display text-xl font-semibold text-slate-100">
           1. Educational &amp; Informational Purpose Only
         </h2>
         <p>
           All content published on {siteConfig.brand.name}—including market
-          commentary, scenario studies, educational guides, glossary definitions, and
-          the position-size calculator—is provided strictly for general
-          informational and educational purposes.
+          commentary, signal ideas, scenario studies, educational courses, glossary
+          definitions, and the position-size calculator—is provided strictly for
+          general informational and educational purposes.
         </p>
       </section>
 
-      <section className="space-y-3">
+      <section id="not-advice" className="space-y-3">
         <h2 className="font-display text-xl font-semibold text-slate-100">
           2. Not Financial, Investment, Legal, or Tax Advice
         </h2>
         <p>
           {siteConfig.disclosures.notRegulatedNotice} Nothing on this website
-          constitutes personalized investment advice, a recommendation to buy or
-          sell any instrument, or an offer or solicitation in any jurisdiction where
-          such activity would be unlawful.
+          constitutes personalized investment advice, a guarantee of performance,
+          or an offer or solicitation in any jurisdiction where such activity would
+          be unlawful.
         </p>
       </section>
 
-      <section className="space-y-3">
+      <section id="brand-separation" className="space-y-3">
         <h2 className="font-display text-xl font-semibold text-slate-100">
           3. Brand Independence
         </h2>

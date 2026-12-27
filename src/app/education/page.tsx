@@ -33,7 +33,7 @@ export default function EducationPage() {
           Trading Education Hub &amp; Master Course
         </h1>
         <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-          Practical guides, our international-level recorded video course, and a
+          Practical guides, our structured Forex education video course, and a
           risk-check quiz designed to build mechanical understanding before risking
           capital.
         </p>

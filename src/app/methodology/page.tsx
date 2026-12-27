@@ -13,9 +13,13 @@ export default function MethodologyPage() {
   return (
     <LegalPageLayout
       title="Content & Performance Methodology"
-      lastUpdated="2026-12-09"
+      lastUpdated="2026-12-10"
+      sections={[
+        { id: "no-unverified", label: "1. No Unverified Claims" },
+        { id: "criteria", label: "2. Verification Criteria" },
+      ]}
     >
-      <section className="space-y-3">
+      <section id="no-unverified" className="space-y-3">
         <h2 className="font-display text-xl font-semibold text-slate-100">
           1. No Unverified Performance Claims
         </h2>
@@ -26,7 +30,7 @@ export default function MethodologyPage() {
         </p>
       </section>
 
-      <section className="space-y-3">
+      <section id="criteria" className="space-y-3">
         <h2 className="font-display text-xl font-semibold text-slate-100">
           2. Mandatory Verification Criteria
         </h2>
@@ -41,7 +45,10 @@ export default function MethodologyPage() {
           <li>Average win, average loss, and realized reward-to-risk ratio</li>
           <li>Spreads, commissions, swaps, and slippage (gross vs. net results)</li>
           <li>Maximum peak-to-trough drawdown</li>
-          <li>Account type (live, demo, or backtest), broker/platform source, and independent verification method</li>
+          <li>
+            Account type (live, demo, or backtest), broker/platform source, and
+            independent verification method
+          </li>
         </ul>
       </section>
     </LegalPageLayout>

@@ -47,7 +47,9 @@ export function buildPageMetadata({
       images: [
         {
           url: "/media/Trade%20With%20BitWizards%20Neon%20Trading%20Kit-2.webp",
-          alt: "Trade With BitWizards Neon Trading Kit",
+          width: 1024,
+          height: 682,
+          alt: "Trade With BitWizards — Forex & Gold Analysis, Signals & Education",
         },
       ],
     },

@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Mail, Menu, MessageCircle, Radio, X } from "lucide-react";
 import { getVisibleNavigation, siteConfig } from "@/config/site";
 import { BrandMark } from "@/components/BrandMark";
+import { SocialLinks } from "@/components/SocialLinks";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -19,6 +20,7 @@ export function SiteHeader() {
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerPanelRef = useRef<HTMLElement>(null);
   const prevOpenRef = useRef(false);
 
   useEffect(() => {
@@ -45,17 +47,34 @@ export function SiteHeader() {
     };
   }, [drawerOpen]);
 
-  // Escape key closes drawer or desktop dropdown
+  // Escape key & modal focus trap inside mobile drawer
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setDrawerOpen(false);
         setDesktopDropdown(null);
+        return;
+      }
+
+      if (e.key === "Tab" && drawerOpen && drawerPanelRef.current) {
+        const focusables = drawerPanelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [drawerOpen]);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -108,7 +127,7 @@ export function SiteHeader() {
                       type="button"
                       onClick={() => setDesktopDropdown(isOpen ? null : item.label)}
                       aria-expanded={isOpen}
-                      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-all ${
+                      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-all xl:px-3.5 xl:text-sm ${
                         active
                           ? "border border-gold-500/40 bg-gold-500/15 text-gold-300"
                           : "border border-transparent text-slate-300 hover:bg-white/[0.06] hover:text-slate-100"
@@ -160,7 +179,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-all ${
+                  className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-all xl:px-3.5 xl:text-sm ${
                     active
                       ? "border border-gold-500/40 bg-gold-500/15 text-gold-300"
                       : "border border-transparent text-slate-300 hover:bg-white/[0.06] hover:text-slate-100"
@@ -213,11 +232,12 @@ export function SiteHeader() {
             />
 
             <motion.aside
+              ref={drawerPanelRef}
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 360, damping: 36 }}
-              className="glass-premium relative flex h-full w-80 max-w-[85vw] flex-col rounded-none border-y-0 border-l-0 border-r border-white/15"
+              className="glass-premium relative flex h-full w-80 max-w-[88vw] flex-col rounded-none border-y-0 border-l-0 border-r border-white/15"
             >
               <div className="flex items-center justify-between border-b border-white/10 px-4 py-4">
                 <BrandMark />
@@ -309,9 +329,23 @@ export function SiteHeader() {
                     </Link>
                   );
                 })}
+
+                <div className="px-2 pt-4">
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-gold-300">
+                    Follow Us
+                  </p>
+                  <SocialLinks variant="icons" />
+                </div>
               </nav>
 
-              <div className="space-y-2.5 border-t border-white/10 p-4">
+              <div className="space-y-2 border-t border-white/10 p-4">
+                <Link
+                  href="/signals"
+                  onClick={() => setDrawerOpen(false)}
+                  className="btn-gold-metallic flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
+                >
+                  Join VIP Group
+                </Link>
                 <a
                   href={siteConfig.contact.whatsappChannelUrl}
                   target="_blank"
@@ -321,22 +355,24 @@ export function SiteHeader() {
                   <Radio className="h-4 w-4" aria-hidden="true" />
                   Free Signals Channel
                 </a>
-                <a
-                  href={siteConfig.contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-gold-500/35 bg-gold-500/12 px-4 py-2.5 text-sm font-medium text-gold-300"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  WhatsApp {siteConfig.contact.phoneDisplay}
-                </a>
-                <a
-                  href={siteConfig.contact.emailHref}
-                  className="glass-light flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-200"
-                >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  Email Us
-                </a>
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href={siteConfig.contact.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-gold-500/35 bg-gold-500/12 px-3 py-2 text-xs font-medium text-gold-300"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    WhatsApp
+                  </a>
+                  <a
+                    href={siteConfig.contact.emailHref}
+                    className="glass-light flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-200"
+                  >
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                    Email
+                  </a>
+                </div>
               </div>
             </motion.aside>
           </div>

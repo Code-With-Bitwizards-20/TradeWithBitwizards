@@ -121,10 +121,10 @@ export function SiteFooter() {
               </li>
             </ul>
             <h3 className="mt-6 font-display text-[11px] font-semibold uppercase tracking-widest text-gold-300">
-              Follow Us
+              Official Social Channels
             </h3>
             <div className="mt-3">
-              <SocialLinks />
+              <SocialLinks variant="icons" />
             </div>
           </div>
         </div>
