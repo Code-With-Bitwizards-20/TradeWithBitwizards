@@ -218,7 +218,7 @@ export function ContactFormClient() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your full name"
-                className="glass-light mt-1.5 min-h-[44px] w-full rounded-xl px-3.5 text-sm text-slate-100 placeholder:text-slate-400 focus:border-gold-500/60 focus:outline-none"
+                className="glass-light mt-1.5 min-h-11 w-full rounded-xl px-3.5 text-sm text-slate-100 placeholder:text-slate-400 focus:border-gold-500/60 focus:outline-none"
               />
             </div>
 
@@ -237,7 +237,7 @@ export function ContactFormClient() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="glass-light mt-1.5 min-h-[44px] w-full rounded-xl px-3.5 text-sm text-slate-100 placeholder:text-slate-400 focus:border-gold-500/60 focus:outline-none"
+                className="glass-light mt-1.5 min-h-11 w-full rounded-xl px-3.5 text-sm text-slate-100 placeholder:text-slate-400 focus:border-gold-500/60 focus:outline-none"
               />
             </div>
           </div>
@@ -254,7 +254,7 @@ export function ContactFormClient() {
               name="topic"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              className="glass-light mt-1.5 min-h-[44px] w-full rounded-xl px-3.5 text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
+              className="glass-light mt-1.5 min-h-11 w-full rounded-xl px-3.5 text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
             >
               <option value="Premium Signals / VIP">
                 Premium Signals / VIP Group
@@ -319,7 +319,7 @@ export function ContactFormClient() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="btn-gold-metallic inline-flex min-h-[46px] items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold transition-all active:scale-[0.99] disabled:opacity-60"
+              className="btn-gold-metallic inline-flex min-h-11.5 items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold transition-all active:scale-[0.99] disabled:opacity-60"
             >
               {status === "sending" ? (
                 <>
@@ -338,7 +338,7 @@ export function ContactFormClient() {
               href={siteConfig.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-5 py-2.5 text-sm font-semibold text-emerald-500 hover:bg-emerald-500/25"
+              className="inline-flex min-h-11.5 items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-5 py-2.5 text-sm font-semibold text-emerald-500 hover:bg-emerald-500/25"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               WhatsApp Support
@@ -346,7 +346,7 @@ export function ContactFormClient() {
 
             <a
               href={siteConfig.contact.emailHref}
-              className="glass-light inline-flex min-h-[46px] items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium text-slate-300 hover:border-gold-500/45 hover:text-gold-300"
+              className="glass-light inline-flex min-h-11.5 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium text-slate-300 hover:border-gold-500/45 hover:text-gold-300"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               Direct Email

@@ -41,7 +41,7 @@ export function CourseShowcase() {
             className="font-display text-2xl font-bold tracking-tight text-slate-100 sm:text-4xl"
           >
             Becoming a{" "}
-            <span className="bg-gradient-to-r from-gold-300 to-gold-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-gold-300 to-gold-500 bg-clip-text text-transparent">
               Forex Master
             </span>
           </h2>
@@ -120,14 +120,14 @@ export function CourseShowcase() {
                 href={siteConfig.premium.courseWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-gold-metallic inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all active:scale-[0.99]"
+                className="btn-gold-metallic inline-flex min-h-11.5 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all active:scale-[0.99]"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 More Details on WhatsApp
               </a>
               <Link
                 href="/signals#payments"
-                className="glass-light inline-flex min-h-[42px] w-full items-center justify-center rounded-xl px-4 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-gold-500/45 hover:text-gold-300"
+                className="glass-light inline-flex min-h-10.5 w-full items-center justify-center rounded-xl px-4 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-gold-500/45 hover:text-gold-300"
               >
                 View Binance / TRC-20 / SadaPay Details
               </Link>

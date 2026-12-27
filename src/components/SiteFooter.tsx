@@ -9,11 +9,11 @@ export function SiteFooter() {
   const currentYear = 2026;
 
   return (
-    <footer className="border-t border-white/[0.08] bg-navy-950/95 pt-12 pb-10">
+    <footer className="border-t border-white/8 bg-navy-950/95 pt-12 pb-10">
       <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
         <RiskBanner />
 
-        <div className="grid gap-10 border-t border-white/[0.08] pt-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 border-t border-white/8 pt-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
             <BrandMark />
@@ -148,14 +148,14 @@ export function SiteFooter() {
             href={siteConfig.ecosystem.codeWithBitwizardsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="glass-light inline-flex min-h-[38px] shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-1.5 text-xs font-medium text-gold-300 transition-colors hover:border-gold-500/45"
+            className="glass-light inline-flex min-h-9.5 shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-1.5 text-xs font-medium text-gold-300 transition-colors hover:border-gold-500/45"
           >
             code-with-bitwizards.vercel.app
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/[0.08] pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-white/8 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {currentYear} {siteConfig.brand.name}. All rights reserved.
           </p>

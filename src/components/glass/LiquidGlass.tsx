@@ -50,7 +50,7 @@ export function GlassBadge({
     tone === "emerald"
       ? "border-emerald-500/35 bg-emerald-500/12 text-emerald-500"
       : tone === "silver"
-        ? "border-white/15 bg-white/[0.05] text-slate-100"
+        ? "border-white/15 bg-white/5 text-slate-100"
         : "border-gold-500/35 bg-gold-500/12 text-gold-300";
 
   return (
@@ -135,7 +135,7 @@ export function GlassButton({
   return (
     <button
       {...props}
-      className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all active:scale-[0.99] disabled:opacity-60 ${variantClasses} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all active:scale-[0.99] disabled:opacity-60 ${variantClasses} ${className}`}
     >
       {children}
     </button>
@@ -178,7 +178,7 @@ export function GlassInput({
   return (
     <input
       {...props}
-      className={`glass-light min-h-[44px] w-full rounded-xl px-3.5 text-sm text-slate-100 placeholder:text-slate-400 focus:border-gold-500/60 focus:outline-none ${className}`}
+      className={`glass-light min-h-11 w-full rounded-xl px-3.5 text-sm text-slate-100 placeholder:text-slate-400 focus:border-gold-500/60 focus:outline-none ${className}`}
     />
   );
 }
@@ -191,7 +191,7 @@ export function GlassSelect({
   return (
     <select
       {...props}
-      className={`glass-light min-h-[44px] w-full rounded-xl px-3.5 text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none ${className}`}
+      className={`glass-light min-h-11 w-full rounded-xl px-3.5 text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none ${className}`}
     >
       {children}
     </select>

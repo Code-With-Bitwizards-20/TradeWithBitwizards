@@ -126,7 +126,7 @@ export function PositionSizeCalculator() {
                 key={preset.id}
                 type="button"
                 onClick={() => handleInstrumentChange(preset.id)}
-                className={`min-h-[48px] rounded-xl border px-3.5 py-2.5 text-left transition-all ${
+                className={`min-h-12 rounded-xl border px-3.5 py-2.5 text-left transition-all ${
                   active
                     ? "border-gold-500/50 bg-gold-500/15 text-gold-300"
                     : "glass-light text-slate-300 hover:border-white/25 hover:text-slate-100"
@@ -169,7 +169,7 @@ export function PositionSizeCalculator() {
               step="any"
               value={balanceInput}
               onChange={(e) => setBalanceInput(e.target.value)}
-              className="glass-light mt-1.5 min-h-[44px] w-full rounded-xl px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
+              className="glass-light mt-1.5 min-h-11 w-full rounded-xl px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
             />
           </div>
 
@@ -188,7 +188,7 @@ export function PositionSizeCalculator() {
               step="0.1"
               value={riskPctInput}
               onChange={(e) => setRiskPctInput(e.target.value)}
-              className="glass-light mt-1.5 min-h-[44px] w-full rounded-xl px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
+              className="glass-light mt-1.5 min-h-11 w-full rounded-xl px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
             />
           </div>
 
@@ -207,7 +207,7 @@ export function PositionSizeCalculator() {
               step="any"
               value={stopPipsInput}
               onChange={(e) => setStopPipsInput(e.target.value)}
-              className="glass-light mt-1.5 min-h-[44px] w-full rounded-xl px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
+              className="glass-light mt-1.5 min-h-11 w-full rounded-xl px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
             />
           </div>
 
@@ -229,7 +229,7 @@ export function PositionSizeCalculator() {
                 setInstrument("custom");
                 setPipValuePerLotInput(e.target.value);
               }}
-              className="glass-light mt-1.5 min-h-[44px] w-full rounded-xl px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
+              className="glass-light mt-1.5 min-h-11 w-full rounded-xl px-3.5 font-mono text-sm text-slate-100 focus:border-gold-500/60 focus:outline-none"
             />
             <p className="mt-1 text-[11px] text-slate-400">
               Formula: Lots = (Equity × Risk%) ÷ (Stop × Value per 1.00 lot)

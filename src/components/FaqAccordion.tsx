@@ -39,7 +39,7 @@ export function FaqAccordion() {
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               aria-expanded={isOpen}
-              className="flex min-h-[54px] w-full items-center justify-between gap-4 px-5 py-4 text-left"
+              className="flex min-h-13.5 w-full items-center justify-between gap-4 px-5 py-4 text-left"
             >
               <span className="font-display text-sm font-semibold text-slate-100 sm:text-base">
                 {item.q}

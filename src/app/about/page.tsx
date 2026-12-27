@@ -101,19 +101,19 @@ export default function AboutPage() {
       <div className="flex flex-wrap gap-4">
         <Link
           href="/signals"
-          className="btn-gold-metallic inline-flex min-h-[44px] items-center rounded-xl px-5 py-2.5 text-sm font-semibold"
+          className="btn-gold-metallic inline-flex min-h-11 items-center rounded-xl px-5 py-2.5 text-sm font-semibold"
         >
           View Signals &amp; VIP Options
         </Link>
         <Link
           href="/analysis"
-          className="glass-light inline-flex min-h-[44px] items-center rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-gold-500/40"
+          className="glass-light inline-flex min-h-11 items-center rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-gold-500/40"
         >
           Explore Market Analysis
         </Link>
         <Link
           href="/contact"
-          className="glass-light inline-flex min-h-[44px] items-center rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-gold-500/40"
+          className="glass-light inline-flex min-h-11 items-center rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-gold-500/40"
         >
           Contact Us
         </Link>

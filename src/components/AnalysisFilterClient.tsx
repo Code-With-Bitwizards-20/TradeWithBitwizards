@@ -51,7 +51,7 @@ export function AnalysisFilterClient({ notes }: AnalysisFilterClientProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by pair, topic, or tag (e.g. XAU/USD, macro)..."
-            className="glass-light min-h-[44px] w-full rounded-xl pl-10 pr-4 text-sm text-slate-100 placeholder:text-slate-400 focus:border-gold-500/60 focus:outline-none"
+            className="glass-light min-h-11 w-full rounded-xl pl-10 pr-4 text-sm text-slate-100 placeholder:text-slate-400 focus:border-gold-500/60 focus:outline-none"
           />
         </div>
 
@@ -63,7 +63,7 @@ export function AnalysisFilterClient({ notes }: AnalysisFilterClientProps) {
                 key={inst}
                 type="button"
                 onClick={() => setSelectedInstrument(inst)}
-                className={`min-h-[40px] rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`min-h-10 rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   active
                     ? "border border-gold-500/50 bg-gold-500/15 text-gold-300"
                     : "border border-white/10 bg-navy-950 text-slate-300 hover:border-white/25 hover:text-slate-100"
@@ -117,7 +117,7 @@ export function AnalysisFilterClient({ notes }: AnalysisFilterClientProps) {
                   {note.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[11px] text-slate-400"
+                      className="rounded-md border border-white/10 bg-white/3 px-2 py-0.5 text-[11px] text-slate-400"
                     >
                       {tag}
                     </span>

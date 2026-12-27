@@ -48,7 +48,7 @@ export function CopyButton({ value, label = "Copy" }: CopyButtonProps) {
     <button
       type="button"
       onClick={handleCopy}
-      className="glass-light inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-lg border-gold-500/35 bg-gold-500/10 px-2.5 py-1 text-xs font-medium text-gold-300 transition-colors hover:border-gold-300/60 hover:bg-gold-500/20"
+      className="glass-light inline-flex min-h-8.5 shrink-0 items-center gap-1.5 rounded-lg border-gold-500/35 bg-gold-500/10 px-2.5 py-1 text-xs font-medium text-gold-300 transition-colors hover:border-gold-300/60 hover:bg-gold-500/20"
       aria-label={`Copy ${value}`}
     >
       {copied ? (

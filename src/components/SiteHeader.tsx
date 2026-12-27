@@ -134,7 +134,7 @@ export function SiteHeader() {
         } ${
           scrolled
             ? "glass-premium border-x-0 border-t-0 border-b border-white/12 shadow-[0_12px_40px_rgba(0,0,0,0.6)]"
-            : "border-b border-white/[0.08] bg-navy-950/80 backdrop-blur-xl"
+            : "border-b border-white/8 bg-navy-950/80 backdrop-blur-xl"
         }`}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -178,7 +178,7 @@ export function SiteHeader() {
                       className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-all xl:px-3.5 xl:text-sm ${
                         active || childActive
                           ? "border border-gold-500/40 bg-gold-500/15 text-gold-300"
-                          : "border border-transparent text-slate-300 hover:bg-white/[0.06] hover:text-slate-100"
+                          : "border border-transparent text-slate-300 hover:bg-white/6 hover:text-slate-100"
                       }`}
                     >
                       {item.label}
@@ -214,7 +214,7 @@ export function SiteHeader() {
                                   className={`flex items-start gap-3 rounded-xl p-2.5 transition-colors ${
                                     isActive(child.href)
                                       ? "border border-gold-500/30 bg-gold-500/12 text-gold-300"
-                                      : "border border-transparent text-slate-200 hover:border-white/10 hover:bg-white/[0.06]"
+                                      : "border border-transparent text-slate-200 hover:border-white/10 hover:bg-white/6"
                                   }`}
                                 >
                                   <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-navy-950/90">
@@ -246,7 +246,7 @@ export function SiteHeader() {
                   className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-all xl:px-3.5 xl:text-sm ${
                     active
                       ? "border border-gold-500/40 bg-gold-500/15 text-gold-300"
-                      : "border border-transparent text-slate-300 hover:bg-white/[0.06] hover:text-slate-100"
+                      : "border border-transparent text-slate-300 hover:bg-white/6 hover:text-slate-100"
                   }`}
                 >
                   {item.label}
@@ -261,14 +261,14 @@ export function SiteHeader() {
               href={siteConfig.contact.whatsappChannelUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-500/40 bg-emerald-500/12 px-3.5 py-1.5 text-xs font-semibold text-emerald-500 transition-colors hover:border-emerald-500/65 hover:bg-emerald-500/20 xl:inline-flex"
+              className="hidden min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-500/40 bg-emerald-500/12 px-3.5 py-1.5 text-xs font-semibold text-emerald-500 transition-colors hover:border-emerald-500/65 hover:bg-emerald-500/20 xl:inline-flex"
             >
               <Radio className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Free Signals
             </a>
             <Link
               href="/signals"
-              className="btn-gold-metallic inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition-all active:scale-[0.98] sm:text-sm"
+              className="btn-gold-metallic inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition-all active:scale-[0.98] sm:text-sm"
             >
               Join VIP
             </Link>
@@ -301,7 +301,7 @@ export function SiteHeader() {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 360, damping: 36 }}
-              className="glass-premium relative flex h-full w-[268px] max-w-[78vw] flex-col rounded-none border-y-0 border-l-0 border-r border-white/15 sm:w-80"
+              className="glass-premium relative flex h-full w-67 max-w-[78vw] flex-col rounded-none border-y-0 border-l-0 border-r border-white/15 sm:w-80"
             >
               <div className="flex items-center justify-between gap-2 border-b border-white/10 px-3.5 py-3.5">
                 <div className="flex min-w-0 items-center gap-2">
@@ -337,10 +337,10 @@ export function SiteHeader() {
                             setOpenAccordion(expanded ? null : item.label)
                           }
                           aria-expanded={expanded}
-                          className={`flex min-h-[44px] w-full items-center justify-between rounded-xl px-3.5 py-2 text-left text-sm font-medium transition-colors ${
+                          className={`flex min-h-11 w-full items-center justify-between rounded-xl px-3.5 py-2 text-left text-sm font-medium transition-colors ${
                             active
-                              ? "bg-white/[0.07] text-gold-300"
-                              : "text-slate-200 hover:bg-white/[0.05]"
+                              ? "bg-white/7 text-gold-300"
+                              : "text-slate-200 hover:bg-white/5"
                           }`}
                         >
                           <span>{item.label}</span>
@@ -366,10 +366,10 @@ export function SiteHeader() {
                                     key={child.href}
                                     href={child.href}
                                     onClick={() => setDrawerOpen(false)}
-                                    className={`flex min-h-[40px] items-center rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                                    className={`flex min-h-10 items-center rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                                       isActive(child.href)
                                         ? "bg-gold-500/15 text-gold-300"
-                                        : "text-slate-300 hover:bg-white/[0.05] hover:text-slate-100"
+                                        : "text-slate-300 hover:bg-white/5 hover:text-slate-100"
                                     }`}
                                   >
                                     {child.label}
@@ -388,10 +388,10 @@ export function SiteHeader() {
                       key={item.href}
                       href={item.href}
                       onClick={() => setDrawerOpen(false)}
-                      className={`flex min-h-[44px] items-center rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
+                      className={`flex min-h-11 items-center rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
                         active
-                          ? "bg-white/[0.07] text-gold-300"
-                          : "text-slate-200 hover:bg-white/[0.05]"
+                          ? "bg-white/7 text-gold-300"
+                          : "text-slate-200 hover:bg-white/5"
                       }`}
                     >
                       {item.label}
@@ -411,7 +411,7 @@ export function SiteHeader() {
                 <Link
                   href="/signals"
                   onClick={() => setDrawerOpen(false)}
-                  className="btn-gold-metallic flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm"
+                  className="btn-gold-metallic flex min-h-10.5 w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm"
                 >
                   Join VIP Group
                 </Link>
@@ -419,7 +419,7 @@ export function SiteHeader() {
                   href={siteConfig.contact.whatsappChannelUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-500 sm:text-sm"
+                  className="flex min-h-10.5 w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-500 sm:text-sm"
                 >
                   <Radio className="h-4 w-4" aria-hidden="true" />
                   Free Signals Channel
@@ -429,14 +429,14 @@ export function SiteHeader() {
                     href={siteConfig.contact.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-gold-500/35 bg-gold-500/12 px-2.5 py-1.5 text-xs font-medium text-gold-300"
+                    className="flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-gold-500/35 bg-gold-500/12 px-2.5 py-1.5 text-xs font-medium text-gold-300"
                   >
                     <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                     WhatsApp
                   </a>
                   <a
                     href={siteConfig.contact.emailHref}
-                    className="glass-light flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-200"
+                    className="glass-light flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-200"
                   >
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                     Email

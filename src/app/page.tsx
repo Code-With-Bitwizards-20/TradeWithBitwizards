@@ -62,7 +62,7 @@ export default function HomePage() {
       <JsonLd data={orgJsonLd} />
 
       {/* Liquid Glass FinTech Hero */}
-      <section className="relative overflow-hidden border-b border-white/[0.08] bg-editorial-grid bg-hero-glow py-14 sm:py-22 lg:py-26">
+      <section className="relative overflow-hidden border-b border-white/8 bg-editorial-grid bg-hero-glow py-14 sm:py-22 lg:py-26">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
           <div className="min-w-0 space-y-6 lg:col-span-7">
             <HeroReveal>
@@ -77,7 +77,7 @@ export default function HomePage() {
             <HeroReveal delay={0.08}>
               <h1 className="font-display text-3xl font-bold tracking-tight text-slate-100 sm:text-5xl lg:text-[3.75rem] lg:leading-[1.08]">
                 Forex &amp; Gold{" "}
-                <span className="bg-gradient-to-r from-gold-300 via-gold-500 to-emerald-500 bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-gold-300 via-gold-500 to-emerald-500 bg-clip-text text-transparent">
                   Market Analysis
                 </span>{" "}
                 &amp; Disciplined Education.
@@ -94,7 +94,7 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/signals"
-                  className="btn-gold-metallic inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 active:scale-[0.99]"
+                  className="btn-gold-metallic inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 active:scale-[0.99]"
                 >
                   Join Premium Group
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -103,7 +103,7 @@ export default function HomePage() {
                   href={siteConfig.contact.whatsappChannelUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-light inline-flex min-h-[48px] items-center gap-2 rounded-full border-emerald-500/45 bg-emerald-500/12 px-5 py-3 text-sm font-semibold text-emerald-500 transition-all hover:-translate-y-0.5 hover:bg-emerald-500/20"
+                  className="glass-light inline-flex min-h-12 items-center gap-2 rounded-full border-emerald-500/45 bg-emerald-500/12 px-5 py-3 text-sm font-semibold text-emerald-500 transition-all hover:-translate-y-0.5 hover:bg-emerald-500/20"
                 >
                   <Radio className="h-4 w-4 shrink-0" aria-hidden="true" />
                   Free Signals Channel
@@ -179,7 +179,7 @@ export default function HomePage() {
       </section>
 
       {/* Market Focus Glass Strip */}
-      <section className="border-b border-white/[0.08] bg-navy-900/45 py-8">
+      <section className="border-b border-white/8 bg-navy-900/45 py-8">
         <div className="mx-auto grid max-w-7xl gap-4 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
           <GlassStatCard
             icon={<Globe2 className="h-5 w-5" aria-hidden="true" />}
@@ -248,7 +248,7 @@ export default function HomePage() {
                 href={siteConfig.contact.whatsappChannelUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2.5 text-sm font-semibold text-emerald-500 hover:bg-emerald-500/25"
+                className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2.5 text-sm font-semibold text-emerald-500 hover:bg-emerald-500/25"
               >
                 Join Free Channel
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -278,7 +278,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/partners"
-                className="btn-gold-metallic mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
+                className="btn-gold-metallic mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
               >
                 Setup Guides, QR &amp; Videos
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -301,7 +301,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/signals"
-                className="glass-light mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-gold-500/35 px-4 py-2.5 text-sm font-semibold text-gold-300 hover:bg-gold-500/20"
+                className="glass-light mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border-gold-500/35 px-4 py-2.5 text-sm font-semibold text-gold-300 hover:bg-gold-500/20"
               >
                 View Payment Details &amp; QR
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -312,7 +312,7 @@ export default function HomePage() {
       </section>
 
       {/* Becoming a Forex Master ($20 Lifetime Course) */}
-      <section className="border-t border-white/[0.08] bg-navy-900/35 py-16 sm:py-20">
+      <section className="border-t border-white/8 bg-navy-900/35 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection>
             <CourseShowcase />
@@ -321,7 +321,7 @@ export default function HomePage() {
       </section>
 
       {/* Core Pillars */}
-      <section className="border-t border-white/[0.08] py-16 sm:py-20">
+      <section className="border-t border-white/8 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection>
             <div className="max-w-2xl">
@@ -398,7 +398,7 @@ export default function HomePage() {
       </section>
 
       {/* Analysis Library & Educational Insights */}
-      <section className="border-t border-white/[0.08] bg-navy-900/35 py-16 sm:py-20">
+      <section className="border-t border-white/8 bg-navy-900/35 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -492,7 +492,7 @@ export default function HomePage() {
       </section>
 
       {/* Risk-First Principles */}
-      <section className="border-t border-white/[0.08] py-16 sm:py-20">
+      <section className="border-t border-white/8 py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
             <FadeInSection>
@@ -557,7 +557,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="border-t border-white/[0.08] bg-navy-900/35 py-16 sm:py-20">
+      <section className="border-t border-white/8 bg-navy-900/35 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl space-y-8 px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="font-mono text-xs uppercase tracking-widest text-gold-300">
@@ -572,7 +572,7 @@ export default function HomePage() {
       </section>
 
       {/* Direct Contact CTA */}
-      <section className="border-t border-white/[0.08] py-16">
+      <section className="border-t border-white/8 py-16">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-2xl">
             <h2 className="font-display text-2xl font-bold text-slate-100 sm:text-3xl">
@@ -589,14 +589,14 @@ export default function HomePage() {
               href={siteConfig.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-5 py-2.5 text-sm font-semibold text-emerald-500 transition-colors hover:bg-emerald-500/25"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-5 py-2.5 text-sm font-semibold text-emerald-500 transition-colors hover:bg-emerald-500/25"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               WhatsApp Support
             </a>
             <Link
               href="/contact"
-              className="btn-gold-metallic inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
+              className="btn-gold-metallic inline-flex min-h-11 items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               Contact Form

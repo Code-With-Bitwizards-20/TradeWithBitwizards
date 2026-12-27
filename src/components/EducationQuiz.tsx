@@ -91,7 +91,7 @@ export function EducationQuiz() {
         aria-label={`Quiz completion ${progressPct}%`}
       >
         <div
-          className="h-full rounded-full bg-gradient-to-r from-gold-500 to-emerald-500 transition-all duration-300"
+          className="h-full rounded-full bg-linear-to-r from-gold-500 to-emerald-500 transition-all duration-300"
           style={{ width: `${progressPct}%` }}
         />
       </div>
@@ -120,7 +120,7 @@ export function EducationQuiz() {
                       onClick={() =>
                         setAnswers((prev) => ({ ...prev, [qIdx]: oIdx }))
                       }
-                      className={`min-h-[44px] rounded-xl border px-4 py-2.5 text-left text-xs transition-all sm:text-sm ${
+                      className={`min-h-11 rounded-xl border px-4 py-2.5 text-left text-xs transition-all sm:text-sm ${
                         selected
                           ? oIdx === q.correctIndex
                             ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-400"

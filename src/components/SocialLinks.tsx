@@ -98,7 +98,7 @@ export function SocialLinks({ variant = "pills" }: { variant?: "pills" | "icons"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visit Trade With BitWizards on ${social.label} (opens in a new tab)`}
-                className={`glass-light inline-flex min-h-[40px] items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all hover:-translate-y-0.5 ${
+                className={`glass-light inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all hover:-translate-y-0.5 ${
                   social.platform === "whatsapp" || social.platform === "whatsapp-channel"
                     ? "border-emerald-500/35 text-emerald-500 hover:border-emerald-500/70"
                     : "text-slate-300 hover:border-gold-500/50 hover:text-gold-300"

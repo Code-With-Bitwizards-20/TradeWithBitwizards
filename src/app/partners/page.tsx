@@ -30,7 +30,7 @@ export default function PartnersPage() {
         </p>
         <h1 className="font-display text-3xl font-bold tracking-tight text-slate-100 sm:text-5xl">
           Exness &amp; XM{" "}
-          <span className="bg-gradient-to-r from-gold-300 to-gold-500 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-gold-300 to-gold-500 bg-clip-text text-transparent">
             Partner Setup &amp; Tutorials
           </span>
         </h1>
@@ -73,7 +73,7 @@ export default function PartnersPage() {
                 href={exness.webUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-gold-metallic inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
+                className="btn-gold-metallic inline-flex min-h-11 items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
               >
                 Register on Exness (Web)
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -82,7 +82,7 @@ export default function PartnersPage() {
                 href={exness.mobileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-light inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-gold-500/45"
+                className="glass-light inline-flex min-h-11 items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-gold-500/45"
               >
                 Exness Mobile App Link
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -193,7 +193,7 @@ export default function PartnersPage() {
                 href={xm.webUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-gold-metallic inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
+                className="btn-gold-metallic inline-flex min-h-11 items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
               >
                 Create XM Account via Partner Link
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />

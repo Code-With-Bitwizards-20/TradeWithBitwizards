@@ -27,7 +27,7 @@ export function BrandMark({ compact = false }: BrandMarkProps) {
         <span className="flex flex-col leading-tight">
           <span className="font-display text-base font-bold tracking-tight text-slate-100 sm:text-lg">
             Trade With{" "}
-            <span className="bg-gradient-to-r from-gold-300 to-gold-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-gold-300 to-gold-500 bg-clip-text text-transparent">
               BitWizards
             </span>
           </span>
