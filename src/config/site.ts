@@ -20,7 +20,7 @@ const siteUrl =
     ? rawSiteUrl.replace(/\/+$/, "")
     : vercelUrl
       ? `https://${vercelUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`
-      : "https://trade-with-bitwizards.vercel.app";
+      : "https://tradewithbitwizards.vercel.app";
 
 const rawEmail =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "tradewithbitwizards@gmail.com";
@@ -111,17 +111,17 @@ export const siteConfig = {
     {
       platform: "facebook",
       label: "Facebook",
-      href: "https://www.facebook.com/profile.php?id=61597552133456",
+      href: "https://www.facebook.com/profile.php?id=61598175179034",
     },
     {
       platform: "instagram",
       label: "Instagram",
-      href: "https://www.instagram.com/tradewithbitwizards/",
+      href: "https://www.instagram.com/tradewithbitwizards_fx/",
     },
     {
       platform: "threads",
       label: "Threads",
-      href: "https://www.threads.com/@tradewithbitwizards",
+      href: "https://www.threads.com/@tradewithbitwizards_fx",
     },
     {
       platform: "x",
@@ -136,7 +136,7 @@ export const siteConfig = {
     {
       platform: "tiktok",
       label: "TikTok",
-      href: "https://www.tiktok.com/@bitwizardsclips",
+      href: "https://www.tiktok.com/@trade_with_bitwizards",
     },
   ] as SocialLink[],
   navigation: [

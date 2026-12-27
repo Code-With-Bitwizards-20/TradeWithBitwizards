@@ -43,6 +43,7 @@ An independent trading-journey, educational market-analysis, and risk-management
 ## Content & Configuration Workflow
 
 - **Central Site Config:** `src/config/site.ts` holds contact details (`tradewithbitwizards@gmail.com`, `+923496274499`, `https://wa.me/923496274499`), navigation, feature flags, and risk disclosures.
+- **Social Profiles:** Global social links are centralized in `src/config/site.ts` and rendered by shared components. Update confirmed profile URLs in that single location.
 - **Market Analysis Notes:** `src/content/analysis.ts`
 - **Education Articles & Glossary:** `src/content/education.ts`
 - **Trading Journal:** `src/content/journal.ts` (intentionally empty until genuine owner-verified records are added)
@@ -56,7 +57,7 @@ An independent trading-journey, educational market-analysis, and risk-management
 
 See `.env.example` for all supported variables:
 
-- `NEXT_PUBLIC_SITE_URL` — Set to the production URL (`https://trade-with-bitwizards.vercel.app` by default here), then replace it with your custom domain after connecting one in Vercel. This value is used for canonical links, social metadata, `robots.txt`, and `sitemap.xml`.
+- `NEXT_PUBLIC_SITE_URL` — Set to the production URL (`https://tradewithbitwizards.vercel.app` by default here), then replace it with your custom domain after connecting one in Vercel. This value is used for canonical links, social metadata, `robots.txt`, and `sitemap.xml`.
 - `NEXT_PUBLIC_CONTACT_EMAIL` — Public contact email.
 - `NEXT_PUBLIC_WHATSAPP_NUMBER` — WhatsApp number digits.
 - `NEXT_PUBLIC_PARTNERS_ENABLED` — Keep `false` until affiliate partners, links, and legal clearance are confirmed.
@@ -76,7 +77,7 @@ Never prefix private API keys with `NEXT_PUBLIC_`.
 2. In Vercel, click **Add New Project** and import the repository (Framework Preset: **Next.js**, Root Directory: `./`).
 3. Configure **Preview** and **Production** environment variables in Vercel Project Settings (keep secrets out of Git).
 4. Deploy a **Preview** build first and verify all routes, mobile drawer, calculator, and disclosures.
-5. The suggested Vercel URL is `https://trade-with-bitwizards.vercel.app`. Once you connect a custom domain under **Settings → Domains**, update `NEXT_PUBLIC_SITE_URL` to that live `https://` domain and redeploy to Production.
+5. The suggested Vercel URL is `https://tradewithbitwizards.vercel.app`. Once you connect a custom domain under **Settings → Domains**, update `NEXT_PUBLIC_SITE_URL` to that live `https://` domain and redeploy to Production.
 
 ---
 
