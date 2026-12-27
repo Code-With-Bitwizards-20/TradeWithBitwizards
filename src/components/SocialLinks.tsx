@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Radio } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 function PlatformIcon({ platform }: { platform: string }) {
@@ -25,8 +25,19 @@ function PlatformIcon({ platform }: { platform: string }) {
       );
     case "threads":
       return (
-        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">
-          <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.563c-1.108-4.018-3.524-5.982-8.309-6.015-2.915.02-5.125.95-6.57 2.765-1.356 1.699-2.054 4.132-2.078 7.232.024 3.1.722 5.533 2.078 7.232 1.445 1.815 3.655 2.745 6.57 2.765 2.68-.018 4.65-.672 6.022-1.999 1.466-1.418 2.138-3.448 2.054-6.205-.057-1.88-.563-3.368-1.505-4.426-.733-.823-1.716-1.364-2.933-1.618-.055.985-.249 1.946-.579 2.85-.465 1.275-1.148 2.263-2.03 2.938-1.015.777-2.297 1.158-3.71 1.103-1.26-.049-2.362-.497-3.186-1.296-.834-.809-1.293-1.894-1.293-3.055 0-1.213.491-2.321 1.383-3.12.874-.783 2.08-1.216 3.394-1.218h.06c.968.005 1.886.178 2.735.513-.125-1.245-.543-2.192-1.25-2.826-.757-.68-1.84-1.03-3.22-1.04-1.529-.01-2.811.467-3.707 1.379l-1.454-1.428c1.274-1.297 3.046-1.984 5.174-1.97 1.91.013 3.462.551 4.614 1.598 1.266 1.15 1.932 2.827 1.98 4.989.008.384.002.771-.017 1.157 1.484.5 2.725 1.347 3.635 2.515 1.214 1.56 1.86 3.606 1.918 6.082.094 3.342-.768 5.915-2.562 7.65-1.737 1.68-4.18 2.543-7.468 2.566Zm-2.57-9.662c-1.545 0-2.671.88-2.671 2.138 0 .616.245 1.186.69 1.606.453.428 1.072.674 1.787.702 1.816.071 3.368-.934 3.854-3.686a6.48 6.48 0 0 0-3.66-.76Z" />
+        <svg
+          viewBox="0 0 24 24"
+          className="h-4 w-4 shrink-0"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M19 12a7 7 0 1 0-2.05 4.95" />
+          <path d="M16 12c0-2.4-1.6-4-4-4-2.2 0-3.8 1.5-3.8 3.6 0 2.1 1.5 3.6 3.7 3.6 1.9 0 3.2-1.1 3.5-2.8.2-1 .1-2.1-.4-3.1-.7-1.4-2.1-2.2-3.9-2.2" />
+          <path d="M16 12v1.6a2.4 2.4 0 0 0 4.8 0V12" />
         </svg>
       );
     case "x":
@@ -47,6 +58,14 @@ function PlatformIcon({ platform }: { platform: string }) {
           <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2 6.34 6.34 0 0 0 9.49 21.5a6.34 6.34 0 0 0 6.34-6.34V8.76a8.2 8.2 0 0 0 4.76 1.52V6.82a4.84 4.84 0 0 1-1-.13Z" />
         </svg>
       );
+    case "whatsapp":
+      return (
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2a9.94 9.94 0 0 0-8.48 15.13L2.5 21.5l4.52-1.18A9.94 9.94 0 1 0 12.04 2Zm0 18.2a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-2.68.7.72-2.61-.2-.31a8.26 8.26 0 1 1 6.65 3.55Zm4.53-6.18c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.41-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.1-.23-.17-.48-.29Z" />
+        </svg>
+      );
+    case "whatsapp-channel":
+      return <Radio className="h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" />;
     default:
       return <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />;
   }
@@ -65,7 +84,11 @@ export function SocialLinks({ variant = "pills" }: { variant?: "pills" | "icons"
                 rel="noopener noreferrer"
                 aria-label={`Visit Trade With BitWizards on ${social.label} (opens in a new tab)`}
                 title={social.label}
-                className="glass-light inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-300 transition-all hover:-translate-y-0.5 hover:border-gold-500/50 hover:text-gold-300"
+                className={`glass-light inline-flex h-10 w-10 items-center justify-center rounded-xl transition-all hover:-translate-y-0.5 ${
+                  social.platform === "whatsapp" || social.platform === "whatsapp-channel"
+                    ? "border-emerald-500/35 text-emerald-500 hover:border-emerald-500/70"
+                    : "text-slate-300 hover:border-gold-500/50 hover:text-gold-300"
+                }`}
               >
                 <PlatformIcon platform={social.platform} />
               </a>
@@ -75,7 +98,11 @@ export function SocialLinks({ variant = "pills" }: { variant?: "pills" | "icons"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visit Trade With BitWizards on ${social.label} (opens in a new tab)`}
-                className="glass-light inline-flex min-h-[40px] items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-gold-500/50 hover:text-gold-300"
+                className={`glass-light inline-flex min-h-[40px] items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all hover:-translate-y-0.5 ${
+                  social.platform === "whatsapp" || social.platform === "whatsapp-channel"
+                    ? "border-emerald-500/35 text-emerald-500 hover:border-emerald-500/70"
+                    : "text-slate-300 hover:border-gold-500/50 hover:text-gold-300"
+                }`}
               >
                 <PlatformIcon platform={social.platform} />
                 <span>{social.label}</span>

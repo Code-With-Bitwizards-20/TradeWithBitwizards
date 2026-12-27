@@ -138,6 +138,16 @@ export const siteConfig = {
       label: "TikTok",
       href: "https://www.tiktok.com/@trade_with_bitwizards",
     },
+    {
+      platform: "whatsapp",
+      label: "WhatsApp",
+      href: "https://wa.me/923496274499",
+    },
+    {
+      platform: "whatsapp-channel",
+      label: "Free Signals Channel",
+      href: "https://whatsapp.com/channel/0029VbEMl0k6RGJ9qPo8qx0S",
+    },
   ] as SocialLink[],
   navigation: [
     { label: "Home", href: "/" },

@@ -110,14 +110,14 @@ export default function HomePage() {
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </a>
               </div>
-              <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-slate-400">
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-400">
                 <Link
                   href="/education#course"
                   className="font-medium text-gold-300 underline decoration-gold-500/40 underline-offset-4 hover:text-gold-500"
                 >
                   Explore $20 Forex Education Course
                 </Link>
-                <span aria-hidden="true">·</span>
+                <span className="hidden sm:inline" aria-hidden="true">·</span>
                 <Link
                   href="/risk-management"
                   className="font-medium text-slate-300 underline decoration-white/20 underline-offset-4 hover:text-gold-300"

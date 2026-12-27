@@ -121,7 +121,7 @@ export function SiteFooter() {
               </li>
             </ul>
             <h3 className="mt-6 font-display text-[11px] font-semibold uppercase tracking-widest text-gold-300">
-              Official Social Channels
+              Official Social &amp; WhatsApp Channels
             </h3>
             <div className="mt-3">
               <SocialLinks variant="icons" />
